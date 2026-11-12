@@ -2276,9 +2276,86 @@
         }
     });
 
+    async function processarRotaUrlExterna() {
+        // Suporta tanto pathname: /joao/3/16 ou /joao/3/16/18
+        // quanto hash/query: #/joao/3/16 ou ?ref=joao/3/16
+        let pathStr = window.location.pathname;
+
+        // Se estiver na raiz e tiver hash ou parâmetro de busca
+        if (window.location.hash && window.location.hash.length > 1) {
+            pathStr = window.location.hash.replace(/^#\/?/, '/');
+        } else {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('ref')) {
+                pathStr = '/' + params.get('ref').replace(/^\//, '');
+            } else if (params.get('livro')) {
+                const l = params.get('livro');
+                const c = params.get('cap') || params.get('capitulo') || '1';
+                const vi = params.get('vi') || params.get('vInicio') || '';
+                const vf = params.get('vf') || params.get('vFim') || '';
+                pathStr = `/${l}/${c}${vi ? '/' + vi : ''}${vf ? '/' + vf : ''}`;
+            }
+        }
+
+        // Limpar parâmetros de rota e decodificar URI
+        try {
+            pathStr = decodeURIComponent(pathStr);
+        } catch (e) {}
+
+        const partes = pathStr.split('/').filter(p => {
+            if (!p || p.trim() === '' || p === 'index.html') return false;
+            const pNorm = p.toLowerCase().replace(/[\-_]/g, '');
+            // Ignorar nome de subpasta do GitHub Pages como 'buscadorbiblico50mais'
+            if (pNorm.includes('buscadorbiblico')) return false;
+            return true;
+        });
+        if (partes.length >= 2) {
+            const livroRaw = partes[0].trim();
+            const capRaw = partes[1].trim();
+            const vIniRaw = partes[2] ? partes[2].trim() : null;
+            const vFimRaw = partes[3] ? partes[3].trim() : null;
+
+            // Ignorar rotas de páginas conhecidas como chat, estudo, api
+            if (['chat', 'chat.html', 'estudo', 'estudo.html', 'pesquisa', 'api'].includes(livroRaw.toLowerCase())) {
+                return;
+            }
+
+            const cap = parseInt(capRaw);
+            if (isNaN(cap)) return;
+
+            let refFormatada = `${livroRaw} ${cap}`;
+            if (vIniRaw && !isNaN(parseInt(vIniRaw))) {
+                if (vFimRaw && !isNaN(parseInt(vFimRaw))) {
+                    refFormatada += `:${vIniRaw}-${vFimRaw}`;
+                } else {
+                    refFormatada += `:${vIniRaw}`;
+                }
+            }
+
+            const inputElem = document.getElementById('searchInput');
+            if (inputElem) {
+                inputElem.value = refFormatada;
+            }
+            await buscarTexto();
+
+            // Rolar até o versículo se especificado
+            if (vIniRaw) {
+                setTimeout(() => {
+                    const elVerso = document.getElementById(`v-${vIniRaw}`);
+                    if (elVerso) {
+                        elVerso.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        elVerso.classList.add('selected');
+                        setTimeout(() => elVerso.classList.remove('selected'), 3000);
+                    }
+                }, 400);
+            }
+        }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
         carregarPreferencias();
         inicializarReconhecimentoVoz();
+        processarRotaUrlExterna();
     });
 </script>
 </body>
