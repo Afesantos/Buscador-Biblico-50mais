@@ -2357,6 +2357,16 @@
         inicializarReconhecimentoVoz();
         processarRotaUrlExterna();
     });
+
+    // Escuta alterações manuais do hash na barra de endereço (ex: mudar de #/joao/3/17 para #/sl/23 e dar Enter)
+    window.addEventListener('hashchange', () => {
+        processarRotaUrlExterna();
+    });
+
+    // Escuta navegação no histórico (voltar/avançar do navegador)
+    window.addEventListener('popstate', () => {
+        processarRotaUrlExterna();
+    });
 </script>
 </body>
 </html>
