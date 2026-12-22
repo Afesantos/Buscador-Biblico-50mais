@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buscador bíblico Ministério 50+</title>
+    <meta name="description" content="Uma aplicação web leve e acessível para busca e leitura de textos bíblicos, pesquisa de palavras e comparação entre Antigo e Novo Testamento.">
+    <meta property="og:title" content="Buscador bíblico Ministério 50+">
+    <meta property="og:description" content="Pesquise referências, palavras e diferenças entre Antigo e Novo Testamento com leitura acessível.">
     
     <!-- Ícone da Aplicação na barra de endereço / aba do navegador (Favicon) -->
     <link rel="icon" type="image/png" sizes="32x32" href="logo50mais.png">
@@ -666,7 +669,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: var(--bg-card);
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
             font-size: 0.95rem;
@@ -1077,6 +1080,659 @@
             color: var(--primary-hover);
         }
 
+        /* ======== PAINEL DE BUSCA AVANÇADA E DIFERENÇAS AT × NT ======== */
+        .search-panel {
+            overflow: hidden;
+            transition: opacity 0.2s ease;
+        }
+        .search-panel.hidden-panel {
+            display: none;
+        }
+
+        .search-input-wrapper input {
+            padding-right: 78px;
+        }
+        .btn-clear-input {
+            position: absolute;
+            right: 44px;
+            background: transparent;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: background-color 0.15s, color 0.15s;
+        }
+        .btn-clear-input.visible {
+            display: inline-flex;
+        }
+        .btn-clear-input:hover {
+            background: var(--border-color);
+            color: var(--text-main);
+        }
+
+        /* Abas de modo do buscador */
+        .search-mode-tabs {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px;
+            background: var(--verse-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .mode-tab-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: background-color 0.18s, color 0.18s, box-shadow 0.18s;
+            white-space: nowrap;
+        }
+        .mode-tab-btn:hover {
+            color: var(--text-main);
+            background: var(--card-bg);
+        }
+        .mode-tab-btn.active {
+            background: var(--primary-color);
+            color: #ffffff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Opções avançadas de busca de palavras */
+        .advanced-search-panel {
+            display: none;
+            background: var(--verse-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .advanced-search-panel.active {
+            display: block;
+        }
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .filter-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .filter-field label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        .filter-field select,
+        .filter-field input[type="text"],
+        .filter-field input[type="number"] {
+            padding: 9px 12px;
+            font-size: 0.92rem;
+            border-radius: 8px;
+            border: 1.5px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: inherit;
+            outline: none;
+            width: 100%;
+        }
+        .filter-field select:focus,
+        .filter-field input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        .filter-checks-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+        }
+        .checks-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            user-select: none;
+        }
+        .checkbox-label input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+        .quick-terms-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .quick-terms-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        .btn-quick-term {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--primary-color);
+            padding: 5px 11px;
+            border-radius: 6px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-quick-term:hover {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
+        /* Painel Diferenças AT × NT */
+        .diff-subtabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .diff-subtab-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 7px 13px;
+            border-radius: 7px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .diff-subtab-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        .diff-subtab-btn.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #ffffff;
+        }
+        .two-terms-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 10px;
+            align-items: end;
+        }
+        .vocab-controls-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-secondary-action {
+            padding: 9px 16px;
+            height: 40px;
+            background: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.15s;
+            white-space: nowrap;
+        }
+        .btn-secondary-action:hover {
+            background: var(--primary-hover);
+        }
+        .btn-outline-action {
+            padding: 8px 14px;
+            background: var(--card-bg);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+        .btn-outline-action:hover {
+            background: var(--primary-color);
+            color: #ffffff;
+        }
+
+        /* Botão esconder buscador quando ativo */
+        .btn-toggle.active-muted {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
+        /* Resultados de Busca Textual */
+        .search-results-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .search-results-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+        .search-results-meta {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.5;
+        }
+        .search-results-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Resumo comparativo AT × NT */
+        .testament-compare-box {
+            padding: 18px 0 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .compare-summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+        .compare-stat-block {
+            padding: 14px 16px;
+            background: var(--verse-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+        }
+        .compare-stat-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .compare-stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            font-variant-numeric: tabular-nums;
+        }
+        .compare-stat-block.nt-block .compare-stat-value {
+            color: var(--primary-color);
+        }
+        .compare-stat-sub {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            margin-top: 2px;
+        }
+        .compare-bar-track {
+            display: flex;
+            height: 14px;
+            width: 100%;
+            border-radius: 7px;
+            overflow: hidden;
+            background: var(--border-color);
+            margin: 10px 0 8px;
+        }
+        .compare-bar-at {
+            background: #b45309;
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        [data-theme="dark"] .compare-bar-at {
+            background: #f59e0b;
+        }
+        .compare-bar-nt {
+            background: var(--primary-color);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        .compare-bar-legend {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-main);
+            font-variant-numeric: tabular-nums;
+        }
+        .compare-verdict {
+            margin-top: 10px;
+            font-size: 0.94rem;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+        .compare-verdict strong {
+            color: var(--primary-color);
+        }
+        .top-books-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+        }
+        .top-books-col h5 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .top-book-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            color: var(--text-main);
+            font-variant-numeric: tabular-nums;
+            background: transparent;
+            border: none;
+            width: 100%;
+            text-align: left;
+            transition: background-color 0.15s;
+        }
+        .top-book-row:hover {
+            background: var(--primary-light);
+            color: var(--primary-color);
+        }
+        .top-book-count {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* Filtro rápido de exibição dos resultados */
+        .results-view-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .split-results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+        .split-results-col h4 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Cartão de resultado individual */
+        .search-result-item {
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            background: var(--verse-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+        .search-result-item:hover {
+            background: var(--verse-hover);
+            border-color: var(--primary-color);
+        }
+        .search-result-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+        .search-result-ref {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 0.96rem;
+            color: var(--primary-color);
+        }
+        .search-result-testament {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .search-result-actions {
+            display: inline-flex;
+            gap: 6px;
+        }
+        .btn-result-mini {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-result-mini:hover {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            background: var(--primary-light);
+        }
+        .search-result-text {
+            font-family: 'Merriweather', serif;
+            font-size: calc(var(--base-size) * 0.94);
+            line-height: 1.7;
+            color: var(--text-main);
+        }
+        body.reading-bold .search-result-text {
+            font-weight: 700;
+        }
+        mark.search-hit {
+            background: #fde68a;
+            color: #1e293b;
+            padding: 0 3px;
+            border-radius: 3px;
+            font-weight: 700;
+        }
+        [data-theme="dark"] mark.search-hit {
+            background: #f59e0b;
+            color: #0f172a;
+        }
+        .verse-item.verse-highlight-jump {
+            box-shadow: 0 0 0 3px var(--primary-color);
+            background: var(--primary-light);
+        }
+
+        /* Tabela de comparação de 2 termos */
+        .compare-table-wrap {
+            overflow-x: auto;
+            margin: 14px 0 18px;
+        }
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.94rem;
+            font-variant-numeric: tabular-nums;
+        }
+        .compare-table th,
+        .compare-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+        .compare-table th {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: var(--verse-bg);
+        }
+        .compare-table td.num-cell {
+            text-align: right;
+            font-weight: 700;
+        }
+        .compare-link-btn {
+            background: transparent;
+            border: none;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: inherit;
+            cursor: pointer;
+            text-decoration: underline;
+            font-variant-numeric: tabular-nums;
+        }
+        .compare-link-btn:hover {
+            color: var(--primary-hover);
+        }
+
+        /* Explorador de diferenças vocabulares AT × NT */
+        .vocab-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 14px;
+        }
+        .vocab-col h4 {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+        .vocab-col-desc {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .vocab-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            max-height: 440px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .vocab-item-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 12px;
+            background: var(--verse-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.92rem;
+            color: var(--text-main);
+            text-align: left;
+            transition: all 0.15s;
+            font-variant-numeric: tabular-nums;
+        }
+        .vocab-item-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        .vocab-word {
+            font-weight: 700;
+        }
+        .vocab-stat {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .btn-load-more {
+            display: block;
+            width: 100%;
+            margin-top: 14px;
+            padding: 13px 20px;
+            background: var(--verse-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--primary-color);
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-load-more:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-color);
+        }
+
+        .empty-search-state {
+            text-align: center;
+            padding: 36px 20px;
+            background: var(--verse-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+        }
+        .empty-search-state h4 {
+            color: var(--text-main);
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        /* Anel de foco acessível */
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
         @media (max-width: 768px) {
             body { padding: 12px 10px 10vh; }
             .container { padding: 20px 16px; border-radius: var(--radius-md); }
@@ -1087,11 +1743,20 @@
             .input-group.search-field, .input-group.version-field { width: 100%; min-width: 100%; }
             .search-btn-wrapper { width: 100%; }
             .btn-search { width: 100%; justify-content: center; }
+
+            .search-mode-tabs { width: 100%; display: flex; }
+            .mode-tab-btn { flex: 1; text-align: center; padding: 8px 6px; font-size: 0.82rem; }
+            .filters-grid,
+            .compare-summary-grid,
+            .top-books-grid,
+            .split-results-grid,
+            .vocab-columns,
+            .two-terms-row { grid-template-columns: 1fr; }
             
             .secondary-controls-bar { flex-direction: column; align-items: stretch; gap: 12px; padding: 12px 10px; margin-bottom: 20px; }
-            .action-buttons-group { width: 100%; display: flex; gap: 8px; }
+            .action-buttons-group { width: 100%; display: flex; gap: 8px; flex-wrap: wrap; }
             .settings-controls-group { width: 100%; justify-content: space-between; }
-            .btn-toggle, .btn-bold-toggle { flex: 1; justify-content: center; }
+            .btn-toggle, .btn-bold-toggle { flex: 1; justify-content: center; min-width: 120px; }
             
             .verse-item { padding: 14px 12px; }
             .books-grid { grid-template-columns: 1fr; gap: 20px; }
@@ -1159,51 +1824,190 @@
                 </span>
             </span>
             Buscador bíblico Ministério 50+
-            <span class="app-version-tag">v1.3.0</span>
+            <span class="app-version-tag">v1.4.0</span>
         </h1>
     </header>
     
-    <!-- 1º LUGAR: Pesquisa, Versão e Botão Buscar -->
-    <div class="search-box-primary">
-        <div class="input-group search-field">
-            <label for="searchInput">Referência ou Livro</label>
-            <div class="search-input-wrapper">
-                <input type="text" id="searchInput" placeholder="Ex: João 3:16, Salmo 23 ou toque no microfone..." autocomplete="off">
-                <button type="button" class="btn-mic" id="btnMic" onclick="alternarReconhecimentoVoz()" title="Buscar por comando de voz (falar)" aria-label="Buscar por comando de voz">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
-                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                        <line x1="12" x2="12" y1="19" y2="22"></line>
-                    </svg>
+    <!-- Painel do Buscador (Ocultável pelo usuário) -->
+    <div id="searchPanel" class="search-panel">
+        <!-- 1º LUGAR: Pesquisa, Versão e Botão Buscar -->
+        <div class="search-box-primary">
+            <div class="input-group search-field">
+                <label for="searchInput" id="searchInputLabel">Referência, Livro ou Palavra</label>
+                <div class="search-input-wrapper">
+                    <input type="text" id="searchInput" placeholder="Ex: João 3:16, Salmo 23 ou palavra (amor, fé, graça)..." autocomplete="off">
+                    <button type="button" class="btn-clear-input" id="btnClearInput" onclick="limparCampoBusca()" title="Limpar campo de busca" aria-label="Limpar campo de busca">&times;</button>
+                    <button type="button" class="btn-mic" id="btnMic" onclick="alternarReconhecimentoVoz()" title="Buscar por comando de voz (falar)" aria-label="Buscar por comando de voz">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" x2="12" y1="19" y2="22"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="input-group version-field">
+                <label for="versionSelect">Versão da Bíblia</label>
+                <select id="versionSelect" onchange="aoMudarVersao()">
+                    <option value="pt_acf">Almeida Corrigida Fiel (ACF)</option>
+                    <option value="pt_nvi">Nova Versão Internacional (NVI)</option>
+                    <option value="pt_aa">Almeida Revisada (AA)</option>
+                </select>
+            </div>
+
+            <div class="search-btn-wrapper">
+                <button class="btn-search" onclick="executarAcaoBuscaPrincipal()" id="btnBuscar" title="Pesquisar passagem ou palavra bíblica">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    Buscar
                 </button>
             </div>
         </div>
 
-        <div class="input-group version-field">
-            <label for="versionSelect">Versão da Bíblia</label>
-            <select id="versionSelect" onchange="aoMudarVersao()">
-                <option value="pt_acf">Almeida Corrigida Fiel (ACF)</option>
-                <option value="pt_nvi">Nova Versão Internacional (NVI)</option>
-                <option value="pt_aa">Almeida Revisada (AA)</option>
-            </select>
+        <!-- Seletor de Modo do Buscador -->
+        <div class="search-mode-tabs" role="tablist" aria-label="Modo de pesquisa bíblica">
+            <button type="button" role="tab" aria-selected="true" class="mode-tab-btn active" id="tabModeRef" onclick="definirModoBusca('referencia')">Referência</button>
+            <button type="button" role="tab" aria-selected="false" class="mode-tab-btn" id="tabModeWords" onclick="definirModoBusca('palavras')">Palavras no Texto</button>
+            <button type="button" role="tab" aria-selected="false" class="mode-tab-btn" id="tabModeDiff" onclick="definirModoBusca('diferencas')">Diferenças AT × NT</button>
         </div>
 
-        <div class="search-btn-wrapper">
-            <button class="btn-search" onclick="buscarTexto()" id="btnBuscar" title="Pesquisar passagem bíblica">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                Buscar
-            </button>
+        <!-- Filtros de Busca de Palavras e Textos -->
+        <div id="wordSearchOptions" class="advanced-search-panel">
+            <div class="filters-grid">
+                <div class="filter-field">
+                    <label for="searchMatchMode">Tipo de correspondência</label>
+                    <select id="searchMatchMode" onchange="reexecutarBuscaSeAtiva()">
+                        <option value="todos">Contém todas as palavras</option>
+                        <option value="frase">Frase exata</option>
+                        <option value="exata">Palavra exata (inteira)</option>
+                        <option value="qualquer">Qualquer uma das palavras</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="searchTestamentScope">Testamento</label>
+                    <select id="searchTestamentScope" onchange="aoMudarEscopoTestamento()">
+                        <option value="todos">Toda a Bíblia (AT + NT)</option>
+                        <option value="AT">Somente Antigo Testamento (AT)</option>
+                        <option value="NT">Somente Novo Testamento (NT)</option>
+                        <option value="comparar">Comparar AT × NT</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="searchBookFilter">Filtrar por livro</label>
+                    <select id="searchBookFilter" onchange="reexecutarBuscaSeAtiva()">
+                        <option value="">Todos os livros</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-checks-row">
+                <div class="checks-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chkIgnoreAccents" checked onchange="reexecutarBuscaSeAtiva()">
+                        Ignorar acentos
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chkCaseSensitive" onchange="reexecutarBuscaSeAtiva()">
+                        Diferenciar maiúsculas/minúsculas
+                    </label>
+                </div>
+            </div>
+
+            <div class="quick-terms-row">
+                <span class="quick-terms-label">Sugestões rápidas:</span>
+                <button type="button" class="btn-quick-term" onclick="buscarTermoRapido('amor')">amor</button>
+                <button type="button" class="btn-quick-term" onclick="buscarTermoRapido('fé')">fé</button>
+                <button type="button" class="btn-quick-term" onclick="buscarTermoRapido('graça')">graça</button>
+                <button type="button" class="btn-quick-term" onclick="buscarTermoRapido('salvação')">salvação</button>
+                <button type="button" class="btn-quick-term" onclick="buscarTermoRapido('paz')">paz</button>
+                <button type="button" class="btn-quick-term" onclick="buscarTermoRapido('aliança')">aliança</button>
+                <button type="button" class="btn-quick-term" onclick="buscarTermoRapido('perdão')">perdão</button>
+                <button type="button" class="btn-quick-term" onclick="buscarTermoRapido('espírito')">espírito</button>
+            </div>
+        </div>
+
+        <!-- Painel de Diferenças entre Antigo e Novo Testamento -->
+        <div id="diffOptionsPanel" class="advanced-search-panel">
+            <div class="diff-subtabs" role="tablist" aria-label="Opções de comparação AT e NT">
+                <button type="button" class="diff-subtab-btn active" id="diffTabSingle" onclick="definirSubmodoDiferenca('termo')">Comparar 1 termo</button>
+                <button type="button" class="diff-subtab-btn" id="diffTabTwo" onclick="definirSubmodoDiferenca('dois')">Comparar 2 termos</button>
+                <button type="button" class="diff-subtab-btn" id="diffTabVocab" onclick="definirSubmodoDiferenca('vocabulario')">Palavras exclusivas AT × NT</button>
+            </div>
+
+            <div id="diffControlsSingle">
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">
+                    Digite uma palavra ou expressão no campo principal acima e clique em <strong>Buscar</strong> para comparar sua presença no Antigo e no Novo Testamento.
+                </p>
+                <div class="quick-terms-row" style="margin-top: 4px;">
+                    <span class="quick-terms-label">Testar agora:</span>
+                    <button type="button" class="btn-quick-term" onclick="compararTermoRapido('graça')">graça</button>
+                    <button type="button" class="btn-quick-term" onclick="compararTermoRapido('lei')">lei</button>
+                    <button type="button" class="btn-quick-term" onclick="compararTermoRapido('evangelho')">evangelho</button>
+                    <button type="button" class="btn-quick-term" onclick="compararTermoRapido('holocausto')">holocausto</button>
+                    <button type="button" class="btn-quick-term" onclick="compararTermoRapido('igreja')">igreja</button>
+                    <button type="button" class="btn-quick-term" onclick="compararTermoRapido('aliança')">aliança</button>
+                </div>
+            </div>
+
+            <div id="diffControlsTwo" style="display: none;">
+                <div class="two-terms-row">
+                    <div class="filter-field">
+                        <label for="compareTermA">Termo A</label>
+                        <input type="text" id="compareTermA" value="lei" placeholder="Ex: lei">
+                    </div>
+                    <div class="filter-field">
+                        <label for="compareTermB">Termo B</label>
+                        <input type="text" id="compareTermB" value="graça" placeholder="Ex: graça">
+                    </div>
+                    <button type="button" class="btn-secondary-action" onclick="executarComparacaoDoisTermos()">Comparar</button>
+                </div>
+                <div class="quick-terms-row">
+                    <span class="quick-terms-label">Pares prontos:</span>
+                    <button type="button" class="btn-quick-term" onclick="aplicarParComparacao('lei','graça')">lei × graça</button>
+                    <button type="button" class="btn-quick-term" onclick="aplicarParComparacao('templo','igreja')">templo × igreja</button>
+                    <button type="button" class="btn-quick-term" onclick="aplicarParComparacao('sacrifício','cruz')">sacrifício × cruz</button>
+                    <button type="button" class="btn-quick-term" onclick="aplicarParComparacao('profeta','apóstolo')">profeta × apóstolo</button>
+                    <button type="button" class="btn-quick-term" onclick="aplicarParComparacao('israel','gentios')">israel × gentios</button>
+                </div>
+            </div>
+
+            <div id="diffControlsVocab" style="display: none;">
+                <div class="vocab-controls-row">
+                    <div class="filter-field" style="min-width: 200px; flex: 1;">
+                        <label for="vocabModeSelect">Tipo de diferença</label>
+                        <select id="vocabModeSelect" onchange="executarExploradorVocabulario()">
+                            <option value="exclusivas">Exclusivas de um testamento (0 no outro)</option>
+                            <option value="caracteristicas">Mais características (proporção AT × NT)</option>
+                        </select>
+                    </div>
+                    <div class="filter-field" style="width: 150px;">
+                        <label for="vocabMinFreq">Mín. ocorrências</label>
+                        <input type="number" id="vocabMinFreq" value="5" min="2" max="100" onchange="executarExploradorVocabulario()">
+                    </div>
+                    <div class="filter-field" style="min-width: 180px; flex: 1;">
+                        <label for="vocabFilterText">Filtrar lista</label>
+                        <input type="text" id="vocabFilterText" placeholder="Ex: salv, bat..." oninput="renderizarExploradorVocabularioAtual()">
+                    </div>
+                    <button type="button" class="btn-secondary-action" onclick="executarExploradorVocabulario()">Analisar Bíblia</button>
+                </div>
+            </div>
         </div>
     </div>
 
     <!-- 2º LUGAR: Demais Botões e Controles (Abaixo de Pesquisa, Versão e Buscar) -->
     <div class="secondary-controls-bar">
         <div class="action-buttons-group">
-            <button class="btn-toggle" id="btnToggleLeitura" onclick="toggleLeitura()" title="Recolher a leitura bíblica">
+            <button type="button" class="btn-toggle" id="btnToggleBuscador" onclick="toggleBuscador()" title="Esconder ou mostrar o buscador (atalho: Ctrl+K ou /)" aria-expanded="true" aria-controls="searchPanel">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="toggleSearchIcon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span id="toggleSearchText">Esconder Buscador</span>
+            </button>
+            <button type="button" class="btn-toggle" id="btnToggleLeitura" onclick="toggleLeitura()" title="Recolher a leitura bíblica" aria-expanded="true" aria-controls="readingContainer">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="toggleIcon"><polyline points="18 15 12 9 6 15"></polyline></svg>
                 <span id="toggleText">Recolher Leitura</span>
             </button>
-            <button class="btn-bold-toggle" id="btnToggleBold" onclick="alternarNegrito()" title="Ativar ou desativar texto em negrito na leitura" aria-label="Texto em negrito">
+            <button type="button" class="btn-bold-toggle" id="btnToggleBold" onclick="alternarNegrito()" title="Ativar ou desativar texto em negrito na leitura" aria-label="Texto em negrito">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"></path><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"></path></svg>
                 <span>Negrito</span>
             </button>
@@ -1212,16 +2016,16 @@
         <div class="settings-controls-group">
             <!-- Seletor de Tema -->
             <div class="theme-selector" role="radiogroup" aria-label="Modo de Leitura">
-                <button class="theme-btn active" id="theme-light" onclick="definirTema('light')" title="Modo Claro">☀️ Claro</button>
-                <button class="theme-btn" id="theme-sepia" onclick="definirTema('sepia')" title="Modo Sépia (Conforto)">📜 Sépia</button>
-                <button class="theme-btn" id="theme-dark" onclick="definirTema('dark')" title="Modo Escuro">🌙 Escuro</button>
+                <button type="button" class="theme-btn active" id="theme-light" onclick="definirTema('light')" title="Modo Claro">☀️ Claro</button>
+                <button type="button" class="theme-btn" id="theme-sepia" onclick="definirTema('sepia')" title="Modo Sépia (Conforto)">📜 Sépia</button>
+                <button type="button" class="theme-btn" id="theme-dark" onclick="definirTema('dark')" title="Modo Escuro">🌙 Escuro</button>
             </div>
 
             <!-- Controle de Tamanho de Fonte -->
             <div class="font-controls" aria-label="Ajustar tamanho da fonte">
-                <button onclick="mudarFonte(-0.1)" title="Diminuir tamanho da fonte" aria-label="Diminuir fonte">A-</button>
+                <button type="button" onclick="mudarFonte(-0.1)" title="Diminuir tamanho da fonte" aria-label="Diminuir fonte">A-</button>
                 <span class="font-indicator" id="fontIndicator" title="Tamanho atual">100%</span>
-                <button onclick="mudarFonte(0.1)" title="Aumentar tamanho da fonte" aria-label="Aumentar fonte">A+</button>
+                <button type="button" onclick="mudarFonte(0.1)" title="Aumentar tamanho da fonte" aria-label="Aumentar fonte">A+</button>
             </div>
         </div>
     </div>
@@ -1231,15 +2035,15 @@
         <div id="results">
             <div class="welcome-msg">
                 <div style="font-size: 1.85rem; font-weight: 800; color: var(--primary-color); margin-bottom: 8px; letter-spacing: -0.5px;">Ministério 50+</div>
-                <h3 style="color: var(--text-main); font-size: 1.35rem; font-weight: 700; margin-bottom: 16px;">Bem-vindo(a) á Leitura bíblica</h3>
-                <p>Encontre qualquer passagem da Bíblia de forma rápida, acessível e confortável.</p>
+                <h3 style="color: var(--text-main); font-size: 1.35rem; font-weight: 700; margin-bottom: 16px;">Bem-vindo(a) à Leitura Bíblica</h3>
+                <p>Encontre qualquer passagem ou palavra da Bíblia de forma rápida, acessível e confortável.</p>
                 <p style="margin-top: 14px;"><strong>Como você pode pesquisar:</strong></p>
                 <ul>
-                    <li><strong>Pelo Microfone 🎤:</strong> Toque no ícone de microfone e fale o livro e capítulo (ex: <em>"Salmo 23"</em>).</li>
-                    <li><strong>Pelo Índice de Livros abaixo:</strong> Clique em qualquer livro (ex: <em>Salmos</em>, <em>João</em>) para abrir os capítulos.</li>
-                    <li><strong>Livro e Capítulo:</strong> <em>Gênesis 1</em> ou <em>Salmo 23</em></li>
-                    <li><strong>Livro, Cap. e Versículo:</strong> <em>João 3:16</em></li>
-                    <li><strong>Intervalo de Versículos:</strong> <em>Romanos 8:1-5</em></li>
+                    <li><strong>Referência direta:</strong> <em>Gênesis 1</em>, <em>Salmo 23</em>, <em>João 3:16</em> ou <em>Romanos 8:1-5</em></li>
+                    <li><strong>Palavras e frases:</strong> Digite um termo (ex: <em>amor</em>, <em>o Senhor é o meu pastor</em>) ou use a aba <em>Palavras no Texto</em>.</li>
+                    <li><strong>Diferenças AT × NT:</strong> Compare termos ou descubra palavras exclusivas do Antigo e do Novo Testamento.</li>
+                    <li><strong>Pelo Microfone:</strong> Toque no ícone de microfone e fale o livro e capítulo desejado.</li>
+                    <li><strong>Pelo Índice de Livros abaixo:</strong> Clique em qualquer livro para escolher o capítulo.</li>
                 </ul>
             </div>
         </div>
@@ -1366,16 +2170,47 @@
     </button>
 
     <div class="footer-copy">
-        Buscador bíblico Ministério 50+ | Versão 1.3.0 | Desenvolvido por Agnaldo Fernandes © 2026 | Contato: <a href="mailto:afesantos@gmail.com">afesantos@gmail.com</a>
+        Buscador bíblico Ministério 50+ | Versão 1.4.0 | Desenvolvido por Agnaldo Fernandes © 2026 | Contato: <a href="mailto:afesantos@gmail.com">afesantos@gmail.com</a>
     </div>
 </div>
 
 <script>
-    let bibliaData = {}; 
-    let tamanhoFonte = 1.125;
+    const BASE_FONT_REM = 1.125;
+    const RESULTADOS_POR_PAGINA = 30;
+
+    let bibliaData = {};
+    const indicesBusca = {};
+    let tamanhoFonte = BASE_FONT_REM;
     let textoNegrito = false;
+    let buscadorOculto = false;
+    let modoBuscaAtual = 'referencia'; // 'referencia' | 'palavras' | 'diferencas'
+    let submodoDiffAtual = 'termo';    // 'termo' | 'dois' | 'vocabulario'
+    let tipoVisualizacaoAtual = 'inicio'; // 'inicio' | 'capitulo' | 'busca' | 'diff-dois' | 'diff-vocab'
+
     let estadoAtual = { abrev: '', capitulo: 1, totalCapitulos: 1, versiculoInicio: null, versiculoFim: null };
+    let versiculosCapituloAtual = [];
     let versiculoSelecionadoParaAcao = null;
+    let toastTimeout = null;
+
+    // Estado da última busca textual / comparação
+    let ultimaBusca = {
+        termo: '',
+        opcoes: null,
+        resultadosTodos: [],
+        resultadosAT: [],
+        resultadosNT: [],
+        ocorrenciasAT: 0,
+        ocorrenciasNT: 0,
+        totalATBiblia: 23145,
+        totalNTBiblia: 7957,
+        tempoMs: 0,
+        abaResultados: 'todos', // 'todos' | 'AT' | 'NT' | 'ladoalado'
+        limiteVisivel: RESULTADOS_POR_PAGINA,
+        limiteVisivelAT: 15,
+        limiteVisivelNT: 15
+    };
+    let ultimoVocabResult = null;
+    let ultimaComparacaoDois = null;
 
     const nomesLivros = {
         'gn': 'Gênesis', 'ex': 'Êxodo', 'lv': 'Levítico', 'nm': 'Números', 'dt': 'Deuteronômio',
@@ -1420,6 +2255,7 @@
         'jd', 'ap'
     ];
 
+    // Chave 'jo' mapeada exclusivamente para João (Jó é tratado por 'job' e regex com acento 'jó')
     const aliasesLivros = {
         'genesis': 'gn', 'gen': 'gn', 'gn': 'gn', 'ge': 'gn',
         'exodo': 'ex', 'ex': 'ex', 'exo': 'ex',
@@ -1438,7 +2274,7 @@
         'esdras': 'ed', 'ed': 'ed', 'esd': 'ed',
         'neemias': 'ne', 'ne': 'ne', 'nee': 'ne',
         'ester': 'et', 'et': 'et', 'est': 'et',
-        'job': 'job', 'jó': 'job', 'jo': 'job',
+        'job': 'job', 'jó': 'job',
         'salmos': 'sl', 'salmo': 'sl', 'sl': 'sl', 'ps': 'sl', 'psalms': 'sl', 'sal': 'sl',
         'proverbios': 'pv', 'proverbio': 'pv', 'pv': 'pv', 'prv': 'pv', 'pro': 'pv', 'pr': 'pv',
         'eclesiastes': 'ec', 'eclesiaste': 'ec', 'ec': 'ec', 'ecl': 'ec',
@@ -1489,26 +2325,90 @@
         'apocalipse': 'ap', 'apocalipsedejoao': 'ap', 'revelacao': 'ap', 'revelacoes': 'ap', 'ap': 'ap', 'apoc': 'ap', 'revelation': 'ap', 'rev': 'ap'
     };
 
+    // Palavras funcionais ignoradas no explorador automático de diferenças vocabulares AT × NT
+    const STOPWORDS_PT = new Set([
+        'que','para','com','nao','por','dos','das','mas','mais','como','sua','seu','suas','seus',
+        'ele','ela','eles','elas','nos','vos','lhe','lhes','meu','minha','meus','minhas','teu','tua',
+        'teus','tuas','nosso','nossa','nossos','nossas','vosso','vossa','vossos','vossas','este',
+        'esta','estes','estas','esse','essa','esses','essas','aquele','aquela','aqueles','aquelas',
+        'isso','isto','aquilo','quem','qual','quais','quando','onde','porque','pois','porem','entao',
+        'assim','tambem','ate','sobre','entre','contra','desde','apos','antes','depois','sem','sob',
+        'uma','uns','umas','pelo','pela','pelos','pelas','num','numa','nums','numas','dum','duma',
+        'todo','toda','todos','todas','muito','muita','muitos','muitas','outro','outra','outros',
+        'outras','mesmo','mesma','mesmos','mesmas','ainda','agora','aqui','ali','logo','nem','sim',
+        'foi','eram','era','ser','sao','seja','sejam','esta','estao','estava','estavam','esteve',
+        'estou','estamos','tinha','tinham','ter','tem','teve','tiveram','tenho','temos','tendo',
+        'disse','disseram','diz','dizendo','dize','dizei','falou','falaram','respondeu','fez',
+        'fizeram','fazer','faze','fazei','faz','veio','vieram','vindo','vai','vao','for','forem',
+        'fosse','fossem','fora','foram','havia','haver','haja','haviam','ha','houve','seria','sendo',
+        'pois','ora','ja','eis','tudo','nada','cada','algo','algum','alguma','alguns','algumas',
+        'nenhum','nenhuma','ninguem','alguem','bem','mal','tão','tao','tanto','tanta','tantos',
+        'tantas','quanto','quanta','quantos','quantas','cujo','cuja','cujos','cujas','sejais','estai',
+        'tendes','fostes','fizestes','dissestes','vos','mim','comigo','contigo','consigo','conosco',
+        'convosco','dele','dela','deles','delas','nele','nela','neles','nelas','nisso','nisto',
+        'disso','disto','daqui','dali','la','ca','dai','aqui','entretanto','contudo','portanto',
+        'todavia','logo','alem','junto','perante','mediante','durante','através','atraves','segundo',
+        'conforme','quase','apenas','somente','so','pode','podem','podia','podera','devem','deve',
+        'deu','deram','dar','dando','da','de','do','na','no','nas','nos','aos','as','os','em','um'
+    ]);
+
+    function escapeHtml(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function escapeRegex(str) {
+        return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function normalizarTexto(str) {
+        return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function lerStorage(chave, padrao = null) {
+        try {
+            const val = localStorage.getItem(chave);
+            return val !== null ? val : padrao;
+        } catch (e) {
+            return padrao;
+        }
+    }
+
+    function salvarStorage(chave, valor) {
+        try {
+            localStorage.setItem(chave, valor);
+        } catch (e) {
+            console.warn('localStorage indisponível:', e);
+        }
+    }
+
     function obterLivroObj(dados, chaveLivro) {
         if (!dados || !Array.isArray(dados) || !chaveLivro) return null;
         const limpa = chaveLivro.toLowerCase().replace(/[\s\-_]/g, '');
         const chaveCanon = aliasesLivros[limpa] || aliasesLivros[chaveLivro.toLowerCase()] || limpa;
         const indice = mapCanonicoParaIndice[chaveCanon];
-        if (indice !== undefined && dados[indice]) {
+        if (dados.length === 66 && indice !== undefined && dados[indice]) {
             return dados[indice];
         }
-        const normalizar = s => (s || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\s\-_]/g, '');
+        const normalizar = s => normalizarTexto(s).replace(/[\s\-_]/g, '');
         const alvo = normalizar(chaveLivro);
         return dados.find(l => normalizar(l.abbrev) === alvo || normalizar(l.name) === alvo) || null;
     }
 
-    // Cache local com IndexedDB para máxima performance
+    // Cache local com IndexedDB para máxima performance e leitura offline
     const DB_NAME = 'BuscadorBiblicoDB';
     const DB_VERSION = 1;
     const STORE_NAME = 'versoes';
 
     function abrirDB() {
         return new Promise((resolve, reject) => {
+            if (!('indexedDB' in window)) {
+                return reject(new Error('IndexedDB indisponível'));
+            }
             const request = indexedDB.open(DB_NAME, DB_VERSION);
             request.onupgradeneeded = (event) => {
                 const db = event.target.result;
@@ -1547,58 +2447,75 @@
         }
     }
 
-    async function carregarBiblia(versao) {
+    async function carregarBiblia(versao, msgLoading = 'Carregando texto sagrado...') {
         if (bibliaData[versao]) return bibliaData[versao];
 
         const emCache = await obterBibliaCache(versao);
-        if (emCache) {
+        if (emCache && Array.isArray(emCache) && emCache.length > 0) {
             bibliaData[versao] = emCache;
             return emCache;
         }
 
-        mostrarLoading(true);
+        mostrarLoading(true, msgLoading);
         try {
-            const response = await fetch(`https://raw.githubusercontent.com/thiagobodruk/bible/master/json/${versao}.json`);
-            if (!response.ok) throw new Error();
+            const response = await fetch(`https://raw.githubusercontent.com/thiagobodruk/bible/master/json/${encodeURIComponent(versao)}.json`);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const dados = await response.json();
+            if (!Array.isArray(dados) || dados.length === 0) throw new Error('Formato inválido');
             bibliaData[versao] = dados;
             await salvarBibliaCache(versao, dados);
-            mostrarLoading(false);
             return dados;
         } catch (error) {
-            mostrarLoading(false);
+            console.error('Erro ao carregar Bíblia:', error);
+            mostrarErroCarregamento('Não foi possível carregar esta versão da Bíblia. Verifique sua conexão com a internet e tente novamente.');
             mostrarToast("Erro ao carregar a versão da Bíblia. Verifique sua conexão.");
             return null;
         }
     }
 
-    function mostrarLoading(mostrar) {
+    function mostrarLoading(mostrar, mensagem = 'Carregando texto sagrado...') {
         const results = document.getElementById('results');
+        const nav = document.getElementById('navButtons');
+        const pag = document.getElementById('chapterPagination');
         if (mostrar) {
+            if (nav) nav.style.display = 'none';
+            if (pag) { pag.innerHTML = ''; pag.style.display = 'none'; }
             results.innerHTML = `
                 <div class="loading-box">
                     <div class="spinner"></div>
-                    <p style="font-weight: 600;">Carregando texto sagrado...</p>
+                    <p style="font-weight: 600;">${escapeHtml(mensagem)}</p>
                 </div>
             `;
         }
+    }
+
+    function mostrarErroCarregamento(mensagem) {
+        const results = document.getElementById('results');
+        results.innerHTML = `
+            <div class="empty-search-state">
+                <h4>Falha ao carregar o texto bíblico</h4>
+                <p style="margin-bottom: 16px;">${escapeHtml(mensagem)}</p>
+                <button type="button" class="btn-secondary-action" onclick="executarAcaoBuscaPrincipal()">Tentar novamente</button>
+            </div>
+        `;
     }
 
     function mostrarToast(mensagem) {
         const toast = document.getElementById('toast');
         toast.textContent = mensagem;
         toast.classList.add('show');
-        setTimeout(() => {
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
             toast.classList.remove('show');
-        }, 3000);
+        }, 3200);
     }
 
     function mudarFonte(delta) {
         tamanhoFonte = Math.min(Math.max(tamanhoFonte + delta, 0.8), 2.0);
         document.documentElement.style.setProperty('--base-size', `${tamanhoFonte}rem`);
-        const percent = Math.round((tamanhoFonte / 1.125) * 100);
+        const percent = Math.round((tamanhoFonte / BASE_FONT_REM) * 100);
         document.getElementById('fontIndicator').textContent = `${percent}%`;
-        localStorage.setItem('biblia_fonte', tamanhoFonte);
+        salvarStorage('biblia_fonte', tamanhoFonte);
     }
 
     function definirTema(tema) {
@@ -1606,29 +2523,35 @@
         document.querySelectorAll('.theme-btn').forEach(btn => {
             btn.classList.toggle('active', btn.id === `theme-${tema}`);
         });
-        localStorage.setItem('biblia_tema', tema);
+        salvarStorage('biblia_tema', tema);
     }
 
     function carregarPreferencias() {
-        const temaSalvo = localStorage.getItem('biblia_tema') || 'light';
+        const temaSalvo = lerStorage('biblia_tema', 'light');
         definirTema(temaSalvo);
 
-        const fonteSalva = localStorage.getItem('biblia_fonte');
+        const fonteSalva = lerStorage('biblia_fonte');
         if (fonteSalva) {
-            tamanhoFonte = parseFloat(fonteSalva);
-            document.documentElement.style.setProperty('--base-size', `${tamanhoFonte}rem`);
-            const percent = Math.round((tamanhoFonte / 1.125) * 100);
-            document.getElementById('fontIndicator').textContent = `${percent}%`;
+            const parsed = parseFloat(fonteSalva);
+            if (!isNaN(parsed)) {
+                tamanhoFonte = Math.min(Math.max(parsed, 0.8), 2.0);
+                document.documentElement.style.setProperty('--base-size', `${tamanhoFonte}rem`);
+                const percent = Math.round((tamanhoFonte / BASE_FONT_REM) * 100);
+                document.getElementById('fontIndicator').textContent = `${percent}%`;
+            }
         }
 
-        const negritoSalvo = localStorage.getItem('biblia_negrito') === 'true';
+        const negritoSalvo = lerStorage('biblia_negrito') === 'true';
         aplicarNegrito(negritoSalvo);
+
+        const buscadorOcultoSalvo = lerStorage('biblia_buscador_oculto') === 'true';
+        aplicarEstadoBuscador(buscadorOcultoSalvo);
     }
 
     function alternarNegrito() {
         textoNegrito = !textoNegrito;
         aplicarNegrito(textoNegrito);
-        localStorage.setItem('biblia_negrito', textoNegrito ? 'true' : 'false');
+        salvarStorage('biblia_negrito', textoNegrito ? 'true' : 'false');
         mostrarToast(textoNegrito ? "Texto em negrito ativado" : "Texto normal ativado");
     }
 
@@ -1651,40 +2574,1072 @@
         }
     }
 
-    function toggleLeitura() {
+    // ======== OCULTAR / MOSTRAR BUSCADOR ========
+    function toggleBuscador(forcarMostrar) {
+        if (typeof forcarMostrar === 'boolean') {
+            buscadorOculto = !forcarMostrar;
+        } else {
+            buscadorOculto = !buscadorOculto;
+        }
+        aplicarEstadoBuscador(buscadorOculto);
+        salvarStorage('biblia_buscador_oculto', buscadorOculto ? 'true' : 'false');
+        mostrarToast(buscadorOculto ? "Buscador escondido. Use 'Mostrar Buscador' ou Ctrl+K para exibir." : "Buscador exibido");
+    }
+
+    function aplicarEstadoBuscador(oculto) {
+        buscadorOculto = !!oculto;
+        const panel = document.getElementById('searchPanel');
+        const btn = document.getElementById('btnToggleBuscador');
+        const txt = document.getElementById('toggleSearchText');
+        const icon = document.getElementById('toggleSearchIcon');
+
+        if (panel) {
+            panel.classList.toggle('hidden-panel', buscadorOculto);
+        }
+        if (btn) {
+            btn.setAttribute('aria-expanded', buscadorOculto ? 'false' : 'true');
+            btn.classList.toggle('active-muted', buscadorOculto);
+            btn.title = buscadorOculto ? 'Mostrar o buscador (atalho: Ctrl+K ou /)' : 'Esconder o buscador (atalho: Ctrl+K ou /)';
+        }
+        if (txt) {
+            txt.textContent = buscadorOculto ? 'Mostrar Buscador' : 'Esconder Buscador';
+        }
+        if (icon) {
+            icon.innerHTML = buscadorOculto
+                ? '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>'
+                : '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>';
+        }
+    }
+
+    function atualizarBotaoLeitura(visivel) {
         const readingContainer = document.getElementById('readingContainer');
         const btnToggle = document.getElementById('btnToggleLeitura');
         const toggleText = document.getElementById('toggleText');
         const toggleIcon = document.getElementById('toggleIcon');
-        
-        if (readingContainer.style.display === 'none') {
-            readingContainer.style.display = 'block';
-            if (toggleText) toggleText.textContent = 'Recolher Leitura';
-            if (toggleIcon) toggleIcon.innerHTML = '<polyline points="18 15 12 9 6 15"></polyline>';
-            btnToggle.title = 'Recolher a leitura bíblica';
-        } else {
-            readingContainer.style.display = 'none';
-            if (toggleText) toggleText.textContent = 'Expandir Leitura';
-            if (toggleIcon) toggleIcon.innerHTML = '<polyline points="6 9 12 15 18 9"></polyline>';
-            btnToggle.title = 'Expandir a leitura bíblica';
+
+        if (readingContainer) readingContainer.style.display = visivel ? 'block' : 'none';
+        if (btnToggle) {
+            btnToggle.setAttribute('aria-expanded', visivel ? 'true' : 'false');
+            btnToggle.title = visivel ? 'Recolher a leitura bíblica' : 'Expandir a leitura bíblica';
+        }
+        if (toggleText) toggleText.textContent = visivel ? 'Recolher Leitura' : 'Expandir Leitura';
+        if (toggleIcon) {
+            toggleIcon.innerHTML = visivel
+                ? '<polyline points="18 15 12 9 6 15"></polyline>'
+                : '<polyline points="6 9 12 15 18 9"></polyline>';
         }
     }
 
+    function toggleLeitura() {
+        const readingContainer = document.getElementById('readingContainer');
+        atualizarBotaoLeitura(readingContainer.style.display === 'none');
+    }
+
+    function atualizarBotaoLimpar() {
+        const input = document.getElementById('searchInput');
+        const btn = document.getElementById('btnClearInput');
+        if (input && btn) {
+            btn.classList.toggle('visible', input.value.length > 0);
+        }
+    }
+
+    function limparCampoBusca() {
+        const input = document.getElementById('searchInput');
+        if (input) {
+            input.value = '';
+            input.focus();
+        }
+        atualizarBotaoLimpar();
+    }
+
+    function popularFiltroLivros() {
+        const sel = document.getElementById('searchBookFilter');
+        if (!sel) return;
+        let html = '<option value="">Todos os livros</option>';
+        html += '<optgroup label="Antigo Testamento">';
+        for (let i = 0; i < 39; i++) {
+            const k = ordemLivrosCanonicos[i];
+            html += `<option value="${k}">${escapeHtml(nomesLivros[k])}</option>`;
+        }
+        html += '</optgroup><optgroup label="Novo Testamento">';
+        for (let i = 39; i < 66; i++) {
+            const k = ordemLivrosCanonicos[i];
+            html += `<option value="${k}">${escapeHtml(nomesLivros[k])}</option>`;
+        }
+        html += '</optgroup>';
+        sel.innerHTML = html;
+    }
+
+    // ======== MODOS DE BUSCA ========
+    function definirModoBusca(modo) {
+        modoBuscaAtual = modo;
+        const tabRef = document.getElementById('tabModeRef');
+        const tabWords = document.getElementById('tabModeWords');
+        const tabDiff = document.getElementById('tabModeDiff');
+        const wordPanel = document.getElementById('wordSearchOptions');
+        const diffPanel = document.getElementById('diffOptionsPanel');
+        const label = document.getElementById('searchInputLabel');
+        const input = document.getElementById('searchInput');
+
+        [tabRef, tabWords, tabDiff].forEach(t => {
+            if (t) {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            }
+        });
+
+        if (wordPanel) wordPanel.classList.remove('active');
+        if (diffPanel) diffPanel.classList.remove('active');
+
+        if (modo === 'referencia') {
+            tabRef.classList.add('active');
+            tabRef.setAttribute('aria-selected', 'true');
+            label.textContent = 'Referência, Livro ou Palavra';
+            input.placeholder = 'Ex: João 3:16, Salmo 23 ou palavra (amor, fé, graça)...';
+        } else if (modo === 'palavras') {
+            tabWords.classList.add('active');
+            tabWords.setAttribute('aria-selected', 'true');
+            wordPanel.classList.add('active');
+            label.textContent = 'Buscar palavra ou frase no texto bíblico';
+            input.placeholder = 'Ex: amor, o Senhor é o meu pastor, fé esperança...';
+        } else if (modo === 'diferencas') {
+            tabDiff.classList.add('active');
+            tabDiff.setAttribute('aria-selected', 'true');
+            diffPanel.classList.add('active');
+            label.textContent = 'Termo para comparar entre AT e NT';
+            input.placeholder = 'Ex: graça, lei, evangelho, holocausto, igreja...';
+        }
+    }
+
+    function definirSubmodoDiferenca(submodo) {
+        submodoDiffAtual = submodo;
+        document.getElementById('diffTabSingle').classList.toggle('active', submodo === 'termo');
+        document.getElementById('diffTabTwo').classList.toggle('active', submodo === 'dois');
+        document.getElementById('diffTabVocab').classList.toggle('active', submodo === 'vocabulario');
+
+        document.getElementById('diffControlsSingle').style.display = submodo === 'termo' ? 'block' : 'none';
+        document.getElementById('diffControlsTwo').style.display = submodo === 'dois' ? 'block' : 'none';
+        document.getElementById('diffControlsVocab').style.display = submodo === 'vocabulario' ? 'block' : 'none';
+
+        if (submodo === 'vocabulario') {
+            executarExploradorVocabulario();
+        } else if (submodo === 'dois') {
+            executarComparacaoDoisTermos();
+        }
+    }
+
+    function aoMudarEscopoTestamento() {
+        const scope = document.getElementById('searchTestamentScope').value;
+        const bookSel = document.getElementById('searchBookFilter');
+        if (scope === 'AT' || scope === 'NT') {
+            const atual = bookSel.value;
+            if (atual) {
+                const idx = mapCanonicoParaIndice[atual];
+                if ((scope === 'AT' && idx >= 39) || (scope === 'NT' && idx < 39)) {
+                    bookSel.value = '';
+                }
+            }
+        }
+        reexecutarBuscaSeAtiva();
+    }
+
+    function reexecutarBuscaSeAtiva() {
+        const input = document.getElementById('searchInput').value.trim();
+        if (input && tipoVisualizacaoAtual === 'busca') {
+            executarBuscaPalavras(input);
+        }
+    }
+
+    function executarAcaoBuscaPrincipal() {
+        const input = document.getElementById('searchInput').value.trim();
+        if (modoBuscaAtual === 'diferencas') {
+            if (submodoDiffAtual === 'vocabulario' && !input) {
+                return executarExploradorVocabulario();
+            }
+            if (submodoDiffAtual === 'dois' && !input) {
+                return executarComparacaoDoisTermos();
+            }
+            definirSubmodoDiferenca('termo');
+            if (!input) return mostrarToast('Digite uma palavra ou termo para comparar entre AT e NT.');
+            document.getElementById('searchTestamentScope').value = 'comparar';
+            return executarBuscaPalavras(input, { forcarComparar: true });
+        }
+
+        if (modoBuscaAtual === 'palavras') {
+            if (!input) return mostrarToast('Por favor, digite uma palavra ou frase para pesquisar.');
+            return executarBuscaPalavras(input);
+        }
+
+        return buscarTexto();
+    }
+
+    function buscarTermoRapido(termo) {
+        definirModoBusca('palavras');
+        document.getElementById('searchInput').value = termo;
+        atualizarBotaoLimpar();
+        executarBuscaPalavras(termo);
+    }
+
+    function compararTermoRapido(termo) {
+        definirModoBusca('diferencas');
+        definirSubmodoDiferenca('termo');
+        document.getElementById('searchInput').value = termo;
+        atualizarBotaoLimpar();
+        executarBuscaPalavras(termo, { forcarComparar: true });
+    }
+
+    function aplicarParComparacao(a, b) {
+        document.getElementById('compareTermA').value = a;
+        document.getElementById('compareTermB').value = b;
+        executarComparacaoDoisTermos();
+    }
+
+    // ======== INDEXAÇÃO E MOTOR DE BUSCA ULTRARRÁPIDO ========
+    async function obterOuCriarIndiceBusca(versao) {
+        if (indicesBusca[versao]) return indicesBusca[versao];
+
+        const dados = await carregarBiblia(versao, 'Preparando índice rápido de busca...');
+        if (!dados) return null;
+
+        const versiculos = [];
+        let totalAT = 0;
+        let totalNT = 0;
+
+        for (let i = 0; i < dados.length; i++) {
+            const livroObj = dados[i];
+            const abrevCanon = ordemLivrosCanonicos[i] || normalizarTexto(livroObj.abbrev);
+            const nomeLivro = nomesLivros[abrevCanon] || livroObj.name || abrevCanon;
+            const testamento = i < 39 ? 'AT' : 'NT';
+            const caps = livroObj.chapters || [];
+
+            for (let c = 0; c < caps.length; c++) {
+                const versosCap = caps[c] || [];
+                for (let v = 0; v < versosCap.length; v++) {
+                    const texto = String(versosCap[v] || '');
+                    if (testamento === 'AT') totalAT++;
+                    else totalNT++;
+
+                    versiculos.push({
+                        abrevCanon,
+                        nomeLivro,
+                        livroIdx: i,
+                        testamento,
+                        cap: c + 1,
+                        vers: v + 1,
+                        texto,
+                        norm: normalizarTexto(texto),
+                        lower: texto.toLowerCase()
+                    });
+                }
+            }
+        }
+
+        const indice = {
+            versiculos,
+            totalVersos: versiculos.length,
+            totalAT,
+            totalNT,
+            vocabCache: {}
+        };
+        indicesBusca[versao] = indice;
+        return indice;
+    }
+
+    function construirTestadorDeBusca(termoRaw, opcoes) {
+        const ignorarAcentos = opcoes.ignorarAcentos;
+        const diferenciarMaiusculas = opcoes.diferenciarMaiusculas;
+        const matchMode = opcoes.matchMode; // 'todos' | 'frase' | 'exata' | 'qualquer'
+
+        const preparar = (s) => {
+            if (ignorarAcentos) {
+                return diferenciarMaiusculas
+                    ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                    : normalizarTexto(s);
+            }
+            return diferenciarMaiusculas ? s : s.toLowerCase();
+        };
+
+        const alvo = preparar(termoRaw.trim());
+        const tokens = alvo.split(/\s+/).filter(Boolean);
+
+        // Construção de RegExp segura para contagem de ocorrências e palavra exata
+        const criarRegexPalavra = (palavra) => {
+            const esc = escapeRegex(palavra);
+            if (ignorarAcentos) {
+                return new RegExp(`(?<![a-zA-Z0-9])${esc}(?![a-zA-Z0-9])`, diferenciarMaiusculas ? 'g' : 'gi');
+            }
+            try {
+                return new RegExp(`(?<![\\p{L}\\p{N}])${esc}(?![\\p{L}\\p{N}])`, diferenciarMaiusculas ? 'gu' : 'giu');
+            } catch (e) {
+                return new RegExp(`(?:^|[^a-zA-ZÀ-ÿ0-9])${esc}(?=$|[^a-zA-ZÀ-ÿ0-9])`, diferenciarMaiusculas ? 'g' : 'gi');
+            }
+        };
+
+        const regexesExatas = tokens.map(criarRegexPalavra);
+        const regexFrase = new RegExp(escapeRegex(alvo), diferenciarMaiusculas ? 'g' : 'gi');
+        const regexesSub = tokens.map(t => new RegExp(escapeRegex(t), diferenciarMaiusculas ? 'g' : 'gi'));
+
+        const obterCampo = (item) => {
+            if (ignorarAcentos && !diferenciarMaiusculas) return item.norm;
+            if (!ignorarAcentos && !diferenciarMaiusculas) return item.lower;
+            if (ignorarAcentos && diferenciarMaiusculas) return item.texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            return item.texto;
+        };
+
+        const testa = (item) => {
+            const campo = obterCampo(item);
+            if (matchMode === 'frase') {
+                return campo.includes(alvo);
+            }
+            if (matchMode === 'exata') {
+                for (let i = 0; i < regexesExatas.length; i++) {
+                    regexesExatas[i].lastIndex = 0;
+                    if (!regexesExatas[i].test(campo)) return false;
+                }
+                return tokens.length > 0;
+            }
+            if (matchMode === 'qualquer') {
+                for (let i = 0; i < tokens.length; i++) {
+                    if (campo.includes(tokens[i])) return true;
+                }
+                return false;
+            }
+            // 'todos'
+            for (let i = 0; i < tokens.length; i++) {
+                if (!campo.includes(tokens[i])) return false;
+            }
+            return tokens.length > 0;
+        };
+
+        const contarOcorrencias = (item) => {
+            const campo = obterCampo(item);
+            let total = 0;
+            const listaRegex = matchMode === 'frase' ? [regexFrase] : (matchMode === 'exata' ? regexesExatas : regexesSub);
+            for (let r = 0; r < listaRegex.length; r++) {
+                const rgx = listaRegex[r];
+                rgx.lastIndex = 0;
+                const m = campo.match(rgx);
+                if (m) total += m.length;
+            }
+            return Math.max(total, 1);
+        };
+
+        return { testa, contarOcorrencias, termos: matchMode === 'frase' ? [termoRaw.trim()] : termoRaw.trim().split(/\s+/).filter(Boolean), opcoes };
+    }
+
+    // Destaca termos preservando acentos originais e escapando HTML com segurança
+    function destacarTermos(textoOriginal, termos, opcoes) {
+        if (!termos || termos.length === 0) return escapeHtml(textoOriginal);
+
+        const ignorarAcentos = opcoes.ignorarAcentos;
+        const diferenciarMaiusculas = opcoes.diferenciarMaiusculas;
+        const matchMode = opcoes.matchMode;
+
+        // Monta string transformada + mapa de índice transformado -> [inicioOrig, fimOrig]
+        const mapOrig = [];
+        let normStr = '';
+        for (let i = 0; i < textoOriginal.length; i++) {
+            const ch = textoOriginal[i];
+            let chunk = ch;
+            if (ignorarAcentos) {
+                chunk = chunk.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            }
+            if (!diferenciarMaiusculas) {
+                chunk = chunk.toLowerCase();
+            }
+            if (chunk.length === 0) continue;
+            for (let j = 0; j < chunk.length; j++) {
+                normStr += chunk[j];
+                mapOrig.push(i);
+            }
+        }
+
+        const intervalos = [];
+        const prepTermo = (t) => {
+            let s = t;
+            if (ignorarAcentos) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            if (!diferenciarMaiusculas) s = s.toLowerCase();
+            return s;
+        };
+
+        for (let k = 0; k < termos.length; k++) {
+            const p = prepTermo(termos[k]);
+            if (!p) continue;
+            const esc = escapeRegex(p);
+            let rgx;
+            if (matchMode === 'exata') {
+                if (ignorarAcentos) {
+                    rgx = new RegExp(`(?<![a-zA-Z0-9])${esc}(?![a-zA-Z0-9])`, diferenciarMaiusculas ? 'g' : 'gi');
+                } else {
+                    try {
+                        rgx = new RegExp(`(?<![\\p{L}\\p{N}])${esc}(?![\\p{L}\\p{N}])`, diferenciarMaiusculas ? 'gu' : 'giu');
+                    } catch (e) {
+                        rgx = new RegExp(esc, diferenciarMaiusculas ? 'g' : 'gi');
+                    }
+                }
+            } else {
+                rgx = new RegExp(esc, diferenciarMaiusculas ? 'g' : 'gi');
+            }
+
+            let m;
+            while ((m = rgx.exec(normStr)) !== null) {
+                if (m[0].length === 0) break;
+                const startNorm = m.index;
+                const endNorm = m.index + m[0].length - 1;
+                const startOrig = mapOrig[startNorm];
+                const endOrig = mapOrig[endNorm] + 1;
+                intervalos.push([startOrig, endOrig]);
+            }
+        }
+
+        if (intervalos.length === 0) return escapeHtml(textoOriginal);
+
+        intervalos.sort((a, b) => a[0] - b[0]);
+        const mesclados = [intervalos[0]];
+        for (let i = 1; i < intervalos.length; i++) {
+            const ant = mesclados[mesclados.length - 1];
+            const cur = intervalos[i];
+            if (cur[0] <= ant[1]) {
+                ant[1] = Math.max(ant[1], cur[1]);
+            } else {
+                mesclados.push(cur);
+            }
+        }
+
+        let html = '';
+        let cursor = 0;
+        for (let i = 0; i < mesclados.length; i++) {
+            const [ini, fim] = mesclados[i];
+            if (ini > cursor) html += escapeHtml(textoOriginal.slice(cursor, ini));
+            html += `<mark class="search-hit">${escapeHtml(textoOriginal.slice(ini, fim))}</mark>`;
+            cursor = fim;
+        }
+        if (cursor < textoOriginal.length) html += escapeHtml(textoOriginal.slice(cursor));
+        return html;
+    }
+
+    async function executarBuscaPalavras(termo, extra = {}) {
+        fecharMenuVersiculo();
+        const termoLimpo = (termo || '').trim();
+        if (!termoLimpo) return mostrarToast('Digite uma palavra ou frase para pesquisar.');
+
+        const versao = document.getElementById('versionSelect').value;
+        const indice = await obterOuCriarIndiceBusca(versao);
+        if (!indice) return;
+
+        const matchMode = document.getElementById('searchMatchMode').value;
+        const scope = extra.forcarComparar ? 'comparar' : document.getElementById('searchTestamentScope').value;
+        const bookFilter = extra.forcarComparar ? '' : document.getElementById('searchBookFilter').value;
+        const ignorarAcentos = document.getElementById('chkIgnoreAccents').checked;
+        const diferenciarMaiusculas = document.getElementById('chkCaseSensitive').checked;
+
+        const opcoes = { matchMode, scope, bookFilter, ignorarAcentos, diferenciarMaiusculas };
+        const testador = construirTestadorDeBusca(termoLimpo, opcoes);
+
+        const t0 = performance.now();
+        const todos = [];
+        const listaAT = [];
+        const listaNT = [];
+        let ocorrenciasAT = 0;
+        let ocorrenciasNT = 0;
+
+        for (let i = 0; i < indice.versiculos.length; i++) {
+            const item = indice.versiculos[i];
+            if (bookFilter && item.abrevCanon !== bookFilter) continue;
+            if (!extra.forcarComparar && (scope === 'AT' || scope === 'NT') && item.testamento !== scope) continue;
+
+            if (testador.testa(item)) {
+                const occ = testador.contarOcorrencias(item);
+                const reg = { item, occ };
+                todos.push(reg);
+                if (item.testamento === 'AT') {
+                    listaAT.push(reg);
+                    ocorrenciasAT += occ;
+                } else {
+                    listaNT.push(reg);
+                    ocorrenciasNT += occ;
+                }
+            }
+        }
+        const tempoMs = Math.max(0.1, performance.now() - t0);
+
+        ultimaBusca = {
+            termo: termoLimpo,
+            termosHighlight: testador.termos,
+            opcoes,
+            resultadosTodos: todos,
+            resultadosAT: listaAT,
+            resultadosNT: listaNT,
+            ocorrenciasAT,
+            ocorrenciasNT,
+            totalATBiblia: indice.totalAT,
+            totalNTBiblia: indice.totalNT,
+            tempoMs,
+            abaResultados: scope === 'comparar' ? 'ladoalado' : (scope === 'AT' ? 'AT' : (scope === 'NT' ? 'NT' : 'todos')),
+            limiteVisivel: RESULTADOS_POR_PAGINA,
+            limiteVisivelAT: 15,
+            limiteVisivelNT: 15
+        };
+
+        tipoVisualizacaoAtual = 'busca';
+        atualizarBotaoLeitura(true);
+        document.getElementById('navButtons').style.display = 'none';
+        const pag = document.getElementById('chapterPagination');
+        if (pag) { pag.innerHTML = ''; pag.style.display = 'none'; }
+
+        renderizarResultadosBusca();
+        atualizarCardAssistenteConversa(null, null, termoLimpo);
+        window.scrollTo({ top: Math.max(0, document.getElementById('readingContainer').offsetTop - 20), behavior: 'smooth' });
+    }
+
+    function calcularTopLivros(lista) {
+        const contagem = new Map();
+        for (let i = 0; i < lista.length; i++) {
+            const it = lista[i].item;
+            const prev = contagem.get(it.abrevCanon) || { nome: it.nomeLivro, abrev: it.abrevCanon, versos: 0, occ: 0 };
+            prev.versos++;
+            prev.occ += lista[i].occ;
+            contagem.set(it.abrevCanon, prev);
+        }
+        return Array.from(contagem.values()).sort((a, b) => b.versos - a.versos).slice(0, 5);
+    }
+
+    function renderizarBlocoComparacaoATNT() {
+        const b = ultimaBusca;
+        const vAT = b.resultadosAT.length;
+        const vNT = b.resultadosNT.length;
+        const totalV = vAT + vNT;
+        if (totalV === 0) return '';
+
+        const pctAT = Math.round((vAT / totalV) * 100);
+        const pctNT = 100 - pctAT;
+
+        const taxaAT = (vAT / (b.totalATBiblia || 23145)) * 1000;
+        const taxaNT = (vNT / (b.totalNTBiblia || 7957)) * 1000;
+
+        let veredito = '';
+        if (vAT > 0 && vNT === 0) {
+            veredito = `Este termo é <strong>exclusivo do Antigo Testamento</strong> nesta tradução (${vAT.toLocaleString('pt-BR')} versículo${vAT > 1 ? 's' : ''}, nenhuma ocorrência no Novo Testamento).`;
+        } else if (vNT > 0 && vAT === 0) {
+            veredito = `Este termo é <strong>exclusivo do Novo Testamento</strong> nesta tradução (${vNT.toLocaleString('pt-BR')} versículo${vNT > 1 ? 's' : ''}, nenhuma ocorrência no Antigo Testamento).`;
+        } else {
+            const razao = taxaNT > taxaAT ? (taxaNT / taxaAT) : (taxaAT / taxaNT);
+            const qual = taxaNT >= taxaAT ? 'Novo Testamento' : 'Antigo Testamento';
+            const difAbs = Math.abs(vAT - vNT);
+            veredito = `Presente nos dois testamentos (diferença de <strong>${difAbs.toLocaleString('pt-BR')} versículos</strong>). Proporcionalmente ao tamanho de cada testamento, é <strong>${razao.toFixed(1).replace('.', ',')}× mais frequente no ${qual}</strong>.`;
+        }
+
+        const topAT = calcularTopLivros(b.resultadosAT);
+        const topNT = calcularTopLivros(b.resultadosNT);
+
+        const renderTop = (lista) => {
+            if (lista.length === 0) return '<div style="font-size: 0.85rem; color: var(--text-muted);">Nenhuma ocorrência.</div>';
+            return lista.map(l => `
+                <button type="button" class="top-book-row" onclick="filtrarBuscaPorLivro('${l.abrev}')" title="Filtrar resultados apenas em ${escapeHtml(l.nome)}">
+                    <span>${escapeHtml(l.nome)}</span>
+                    <span class="top-book-count">${l.versos} vers.</span>
+                </button>
+            `).join('');
+        };
+
+        return `
+            <div class="testament-compare-box">
+                <div class="compare-summary-grid">
+                    <div class="compare-stat-block">
+                        <div class="compare-stat-label">Antigo Testamento (39 livros)</div>
+                        <div class="compare-stat-value">${vAT.toLocaleString('pt-BR')}</div>
+                        <div class="compare-stat-sub">${b.ocorrenciasAT.toLocaleString('pt-BR')} ocorrências · ${taxaAT.toFixed(2).replace('.', ',')} por 1.000 versículos</div>
+                    </div>
+                    <div class="compare-stat-block nt-block">
+                        <div class="compare-stat-label">Novo Testamento (27 livros)</div>
+                        <div class="compare-stat-value">${vNT.toLocaleString('pt-BR')}</div>
+                        <div class="compare-stat-sub">${b.ocorrenciasNT.toLocaleString('pt-BR')} ocorrências · ${taxaNT.toFixed(2).replace('.', ',')} por 1.000 versículos</div>
+                    </div>
+                </div>
+                <div class="compare-bar-track" role="img" aria-label="Proporção AT ${pctAT}% versus NT ${pctNT}%">
+                    <div class="compare-bar-at" style="width: ${pctAT}%"></div>
+                    <div class="compare-bar-nt" style="width: ${pctNT}%"></div>
+                </div>
+                <div class="compare-bar-legend">
+                    <span>Antigo Testamento: ${pctAT}%</span>
+                    <span>Novo Testamento: ${pctNT}%</span>
+                </div>
+                <div class="compare-verdict">${veredito}</div>
+                <div class="top-books-grid">
+                    <div class="top-books-col">
+                        <h5>Livros com mais ocorrências (AT)</h5>
+                        ${renderTop(topAT)}
+                    </div>
+                    <div class="top-books-col">
+                        <h5>Livros com mais ocorrências (NT)</h5>
+                        ${renderTop(topNT)}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function filtrarBuscaPorLivro(abrevCanon) {
+        definirModoBusca('palavras');
+        document.getElementById('searchTestamentScope').value = 'todos';
+        document.getElementById('searchBookFilter').value = abrevCanon;
+        executarBuscaPalavras(ultimaBusca.termo);
+    }
+
+    function renderizarItemResultado(reg, idxGlobal, sourceKey) {
+        const it = reg.item;
+        const destacado = destacarTermos(it.texto, ultimaBusca.termosHighlight, ultimaBusca.opcoes);
+        return `
+            <div class="search-result-item" onclick="abrirResultadoNoCapitulo('${it.abrevCanon}', ${it.cap}, ${it.vers})" title="Clique para ler o capítulo completo a partir de ${escapeHtml(it.nomeLivro)} ${it.cap}:${it.vers}">
+                <div class="search-result-head">
+                    <div>
+                        <span class="search-result-ref">${escapeHtml(it.nomeLivro)} ${it.cap}:${it.vers}</span>
+                        <span class="search-result-testament"> · ${it.testamento === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'}</span>
+                    </div>
+                    <div class="search-result-actions">
+                        <button type="button" class="btn-result-mini" onclick="event.stopPropagation(); acaoResultadoBusca('${sourceKey}', ${idxGlobal}, 'copiar')">Copiar</button>
+                        <button type="button" class="btn-result-mini" onclick="event.stopPropagation(); acaoResultadoBusca('${sourceKey}', ${idxGlobal}, 'whatsapp')">WhatsApp</button>
+                    </div>
+                </div>
+                <div class="search-result-text">${destacado}</div>
+            </div>
+        `;
+    }
+
+    function acaoResultadoBusca(sourceKey, idx, acao) {
+        const lista = sourceKey === 'AT' ? ultimaBusca.resultadosAT : (sourceKey === 'NT' ? ultimaBusca.resultadosNT : ultimaBusca.resultadosTodos);
+        const reg = lista[idx];
+        if (!reg) return;
+        const it = reg.item;
+        if (acao === 'copiar') copiarVersiculo(it.nomeLivro, it.cap, it.vers, it.texto);
+        else if (acao === 'whatsapp') compartilharWhatsApp(it.nomeLivro, it.cap, it.vers, it.texto);
+    }
+
+    function trocarAbaResultados(aba) {
+        ultimaBusca.abaResultados = aba;
+        renderizarResultadosBusca();
+    }
+
+    function carregarMaisResultados(qual) {
+        if (qual === 'AT') ultimaBusca.limiteVisivelAT += 20;
+        else if (qual === 'NT') ultimaBusca.limiteVisivelNT += 20;
+        else ultimaBusca.limiteVisivel += RESULTADOS_POR_PAGINA;
+        renderizarResultadosBusca();
+    }
+
+    function copiarResumoBusca() {
+        const b = ultimaBusca;
+        const total = b.resultadosTodos.length;
+        if (!total) return mostrarToast('Nenhum resultado para copiar.');
+        const selectVersao = document.getElementById('versionSelect');
+        const nomeVersao = selectVersao.options[selectVersao.selectedIndex]?.text || '';
+        const amostra = b.resultadosTodos.slice(0, 30).map(r => `${r.item.nomeLivro} ${r.item.cap}:${r.item.vers} — "${r.item.texto.trim()}"`).join('\n');
+        const cabecalho = `Busca bíblica por "${b.termo}" (${nomeVersao})\nTotal: ${total} versículos (AT: ${b.resultadosAT.length} | NT: ${b.resultadosNT.length})\n\n`;
+        const rodape = total > 30 ? `\n\n(... e mais ${total - 30} versículos)` : '';
+        navigator.clipboard.writeText(cabecalho + amostra + rodape).then(() => {
+            mostrarToast('Resumo dos resultados copiado!');
+        }).catch(() => {
+            mostrarToast('Não foi possível copiar os resultados.');
+        });
+    }
+
+    function renderizarResultadosBusca() {
+        const b = ultimaBusca;
+        const selectVersao = document.getElementById('versionSelect');
+        const nomeVersao = selectVersao.options[selectVersao.selectedIndex]?.text || 'ACF';
+        const totalV = b.resultadosTodos.length;
+        const totalOcc = b.ocorrenciasAT + b.ocorrenciasNT;
+        const filtroLivroNome = b.opcoes.bookFilter ? (nomesLivros[b.opcoes.bookFilter] || b.opcoes.bookFilter) : '';
+
+        let html = `
+            <div class="search-results-header">
+                <div>
+                    <div class="search-results-title">Busca por "${escapeHtml(b.termo)}"</div>
+                    <div class="search-results-meta">
+                        ${totalV.toLocaleString('pt-BR')} versículo${totalV === 1 ? '' : 's'} · ${totalOcc.toLocaleString('pt-BR')} ocorrência${totalOcc === 1 ? '' : 's'} · ${b.tempoMs.toFixed(1).replace('.', ',')} ms · ${escapeHtml(nomeVersao)}${filtroLivroNome ? ` · Somente ${escapeHtml(filtroLivroNome)}` : ''}
+                    </div>
+                </div>
+                <div class="search-results-actions">
+                    ${totalV > 0 ? `<button type="button" class="btn-outline-action" onclick="copiarResumoBusca()">Copiar resumo</button>` : ''}
+                    ${filtroLivroNome ? `<button type="button" class="btn-outline-action" onclick="filtrarBuscaPorLivro('')">Todos os livros</button>` : ''}
+                    <button type="button" class="btn-outline-action" onclick="resetarPagina()">Limpar</button>
+                </div>
+            </div>
+        `;
+
+        if (totalV === 0) {
+            html += `
+                <div class="empty-search-state">
+                    <h4>Nenhum versículo encontrado</h4>
+                    <p>Não encontramos ocorrências de "<strong>${escapeHtml(b.termo)}</strong>" com os filtros selecionados nesta tradução.</p>
+                    <p style="margin-top: 8px; font-size: 0.9rem;">Dica: tente marcar "Ignorar acentos", trocar o tipo para "Qualquer uma das palavras" ou mudar a versão da Bíblia (ACF, NVI ou AA).</p>
+                </div>
+            `;
+            document.getElementById('results').innerHTML = html;
+            return;
+        }
+
+        // Mostra painel comparativo AT × NT sempre que não estiver filtrando por 1 único livro
+        if (!b.opcoes.bookFilter) {
+            html += renderizarBlocoComparacaoATNT();
+            html += `
+                <div class="results-view-tabs" role="tablist" aria-label="Filtrar resultados por testamento">
+                    <button type="button" class="diff-subtab-btn ${b.abaResultados === 'todos' ? 'active' : ''}" onclick="trocarAbaResultados('todos')">Todos (${totalV.toLocaleString('pt-BR')})</button>
+                    <button type="button" class="diff-subtab-btn ${b.abaResultados === 'AT' ? 'active' : ''}" onclick="trocarAbaResultados('AT')">Somente AT (${b.resultadosAT.length.toLocaleString('pt-BR')})</button>
+                    <button type="button" class="diff-subtab-btn ${b.abaResultados === 'NT' ? 'active' : ''}" onclick="trocarAbaResultados('NT')">Somente NT (${b.resultadosNT.length.toLocaleString('pt-BR')})</button>
+                    <button type="button" class="diff-subtab-btn ${b.abaResultados === 'ladoalado' ? 'active' : ''}" onclick="trocarAbaResultados('ladoalado')">Lado a Lado (AT | NT)</button>
+                </div>
+            `;
+        }
+
+        if (b.abaResultados === 'ladoalado' && !b.opcoes.bookFilter) {
+            const sliceAT = b.resultadosAT.slice(0, b.limiteVisivelAT);
+            const sliceNT = b.resultadosNT.slice(0, b.limiteVisivelNT);
+            html += `<div class="split-results-grid">`;
+            html += `<div class="split-results-col"><h4>Antigo Testamento (${b.resultadosAT.length.toLocaleString('pt-BR')})</h4>`;
+            html += sliceAT.length
+                ? sliceAT.map((r, i) => renderizarItemResultado(r, i, 'AT')).join('')
+                : `<p style="font-size: 0.9rem; color: var(--text-muted);">Nenhuma ocorrência no Antigo Testamento.</p>`;
+            if (b.resultadosAT.length > b.limiteVisivelAT) {
+                html += `<button type="button" class="btn-load-more" onclick="carregarMaisResultados('AT')">Mostrar mais do AT (${b.resultadosAT.length - b.limiteVisivelAT} restantes)</button>`;
+            }
+            html += `</div>`;
+
+            html += `<div class="split-results-col"><h4>Novo Testamento (${b.resultadosNT.length.toLocaleString('pt-BR')})</h4>`;
+            html += sliceNT.length
+                ? sliceNT.map((r, i) => renderizarItemResultado(r, i, 'NT')).join('')
+                : `<p style="font-size: 0.9rem; color: var(--text-muted);">Nenhuma ocorrência no Novo Testamento.</p>`;
+            if (b.resultadosNT.length > b.limiteVisivelNT) {
+                html += `<button type="button" class="btn-load-more" onclick="carregarMaisResultados('NT')">Mostrar mais do NT (${b.resultadosNT.length - b.limiteVisivelNT} restantes)</button>`;
+            }
+            html += `</div></div>`;
+        } else {
+            const sourceKey = b.abaResultados === 'AT' ? 'AT' : (b.abaResultados === 'NT' ? 'NT' : 'todos');
+            const lista = sourceKey === 'AT' ? b.resultadosAT : (sourceKey === 'NT' ? b.resultadosNT : b.resultadosTodos);
+            const slice = lista.slice(0, b.limiteVisivel);
+            html += slice.map((r, i) => renderizarItemResultado(r, i, sourceKey)).join('');
+            if (lista.length > b.limiteVisivel) {
+                html += `<button type="button" class="btn-load-more" onclick="carregarMaisResultados('todos')">Mostrar mais ${Math.min(RESULTADOS_POR_PAGINA, lista.length - b.limiteVisivel)} versículos (${(lista.length - b.limiteVisivel).toLocaleString('pt-BR')} restantes)</button>`;
+            }
+        }
+
+        document.getElementById('results').innerHTML = html;
+    }
+
+    async function abrirResultadoNoCapitulo(abrevCanon, cap, vers) {
+        fecharMenuVersiculo();
+        const versao = document.getElementById('versionSelect').value;
+        const dados = await carregarBiblia(versao);
+        if (!dados) return;
+        const livroObj = obterLivroObj(dados, abrevCanon);
+        if (!livroObj) return;
+
+        estadoAtual = {
+            abrev: abrevCanon,
+            capitulo: cap,
+            totalCapitulos: livroObj.chapters.length,
+            versiculoInicio: null,
+            versiculoFim: null
+        };
+        tipoVisualizacaoAtual = 'capitulo';
+        const nomeReal = nomesLivros[abrevCanon] || livroObj.name;
+        document.getElementById('searchInput').value = `${nomeReal} ${cap}`;
+        atualizarBotaoLimpar();
+        atualizarBotaoLeitura(true);
+        renderizarCapitulo(livroObj, cap, null, null, vers);
+    }
+
+    // ======== COMPARAÇÃO DE DOIS TERMOS (AT × NT) ========
+    async function executarComparacaoDoisTermos() {
+        const termoA = document.getElementById('compareTermA').value.trim();
+        const termoB = document.getElementById('compareTermB').value.trim();
+        if (!termoA || !termoB) {
+            return mostrarToast('Informe os dois termos para comparar.');
+        }
+
+        const versao = document.getElementById('versionSelect').value;
+        const indice = await obterOuCriarIndiceBusca(versao);
+        if (!indice) return;
+
+        const opcoes = { matchMode: 'todos', scope: 'comparar', bookFilter: '', ignorarAcentos: true, diferenciarMaiusculas: false };
+        const t0 = performance.now();
+
+        const analisar = (termo) => {
+            const testador = construirTestadorDeBusca(termo, opcoes);
+            let vAT = 0, vNT = 0, oAT = 0, oNT = 0;
+            for (let i = 0; i < indice.versiculos.length; i++) {
+                const it = indice.versiculos[i];
+                if (testador.testa(it)) {
+                    const c = testador.contarOcorrencias(it);
+                    if (it.testamento === 'AT') { vAT++; oAT += c; }
+                    else { vNT++; oNT += c; }
+                }
+            }
+            return { termo, vAT, vNT, totalV: vAT + vNT, oAT, oNT, totalO: oAT + oNT };
+        };
+
+        const resA = analisar(termoA);
+        const resB = analisar(termoB);
+        const tempoMs = Math.max(0.1, performance.now() - t0);
+
+        ultimaComparacaoDois = { resA, resB, tempoMs, totalAT: indice.totalAT, totalNT: indice.totalNT };
+        tipoVisualizacaoAtual = 'diff-dois';
+        document.getElementById('navButtons').style.display = 'none';
+        const pag = document.getElementById('chapterPagination');
+        if (pag) { pag.innerHTML = ''; pag.style.display = 'none'; }
+        atualizarBotaoLeitura(true);
+
+        const selectVersao = document.getElementById('versionSelect');
+        const nomeVersao = selectVersao.options[selectVersao.selectedIndex]?.text || '';
+
+        const renderBarra = (r) => {
+            const pctAT = r.totalV ? Math.round((r.vAT / r.totalV) * 100) : 0;
+            const pctNT = r.totalV ? 100 - pctAT : 0;
+            return `
+                <div style="margin-bottom: 14px;">
+                    <div class="compare-bar-legend" style="margin-bottom: 4px;">
+                        <span><strong>${escapeHtml(r.termo)}</strong> (${r.totalV.toLocaleString('pt-BR')} versículos)</span>
+                        <span>AT: ${pctAT}% · NT: ${pctNT}%</span>
+                    </div>
+                    <div class="compare-bar-track" style="margin: 0;">
+                        <div class="compare-bar-at" style="width: ${pctAT}%"></div>
+                        <div class="compare-bar-nt" style="width: ${pctNT}%"></div>
+                    </div>
+                </div>
+            `;
+        };
+
+        document.getElementById('results').innerHTML = `
+            <div class="search-results-header">
+                <div>
+                    <div class="search-results-title">Comparação AT × NT: "${escapeHtml(termoA)}" vs "${escapeHtml(termoB)}"</div>
+                    <div class="search-results-meta">Calculado em ${tempoMs.toFixed(1).replace('.', ',')} ms · ${escapeHtml(nomeVersao)} · Clique nos números para ler os versículos</div>
+                </div>
+                <button type="button" class="btn-outline-action" onclick="resetarPagina()">Fechar</button>
+            </div>
+            <div class="compare-table-wrap">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Termo</th>
+                            <th style="text-align:right">AT (versículos)</th>
+                            <th style="text-align:right">NT (versículos)</th>
+                            <th style="text-align:right">Total (versículos)</th>
+                            <th style="text-align:right">AT / 1.000 v.</th>
+                            <th style="text-align:right">NT / 1.000 v.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${[resA, resB].map((r, idx) => `
+                            <tr>
+                                <td><strong>${escapeHtml(r.termo)}</strong></td>
+                                <td class="num-cell"><button type="button" class="compare-link-btn" onclick="abrirBuscaDeComparacaoPorIndice(${idx}, 'AT')">${r.vAT.toLocaleString('pt-BR')}</button></td>
+                                <td class="num-cell"><button type="button" class="compare-link-btn" onclick="abrirBuscaDeComparacaoPorIndice(${idx}, 'NT')">${r.vNT.toLocaleString('pt-BR')}</button></td>
+                                <td class="num-cell"><button type="button" class="compare-link-btn" onclick="abrirBuscaDeComparacaoPorIndice(${idx}, 'comparar')">${r.totalV.toLocaleString('pt-BR')}</button></td>
+                                <td class="num-cell">${((r.vAT / indice.totalAT) * 1000).toFixed(2).replace('.', ',')}</td>
+                                <td class="num-cell">${((r.vNT / indice.totalNT) * 1000).toFixed(2).replace('.', ',')}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
+            ${renderBarra(resA)}
+            ${renderBarra(resB)}
+        `;
+        window.scrollTo({ top: Math.max(0, document.getElementById('readingContainer').offsetTop - 20), behavior: 'smooth' });
+    }
+
+    function abrirBuscaDeComparacaoPorIndice(idx, scope) {
+        if (!ultimaComparacaoDois) return;
+        const alvo = idx === 0 ? ultimaComparacaoDois.resA : ultimaComparacaoDois.resB;
+        if (!alvo) return;
+        abrirBuscaDeComparacao(alvo.termo, scope);
+    }
+
+    function abrirBuscaDeComparacao(termo, scope) {
+        definirModoBusca('palavras');
+        document.getElementById('searchInput').value = termo;
+        document.getElementById('searchTestamentScope').value = scope;
+        document.getElementById('searchBookFilter').value = '';
+        atualizarBotaoLimpar();
+        executarBuscaPalavras(termo);
+    }
+
+    // ======== EXPLORADOR AUTOMÁTICO DE DIFERENÇAS VOCABULARES AT × NT ========
+    function calcularVocabularioATNT(indice, minFreq) {
+        const key = String(minFreq);
+        if (indice.vocabCache[key]) return indice.vocabCache[key];
+
+        const contagem = new Map();
+        const regexPalavras = /[a-z]{3,}/g;
+
+        for (let i = 0; i < indice.versiculos.length; i++) {
+            const it = indice.versiculos[i];
+            const isAT = it.testamento === 'AT';
+            const palavras = it.norm.match(regexPalavras);
+            if (!palavras) continue;
+            for (let j = 0; j < palavras.length; j++) {
+                const w = palavras[j];
+                if (STOPWORDS_PT.has(w)) continue;
+                let entry = contagem.get(w);
+                if (!entry) {
+                    entry = { palavra: w, at: 0, nt: 0 };
+                    contagem.set(w, entry);
+                }
+                if (isAT) entry.at++;
+                else entry.nt++;
+            }
+        }
+
+        const exclusivasNT = [];
+        const exclusivasAT = [];
+        const caracteristicasNT = [];
+        const caracteristicasAT = [];
+        const minTotalCarac = Math.max(minFreq * 2, 10);
+
+        contagem.forEach((e) => {
+            if (e.at === 0 && e.nt >= minFreq) {
+                exclusivasNT.push(e);
+            } else if (e.nt === 0 && e.at >= minFreq) {
+                exclusivasAT.push(e);
+            } else if (e.at > 0 && e.nt > 0 && (e.at + e.nt) >= minTotalCarac) {
+                const taxaNT = e.nt / indice.totalNT;
+                const taxaAT = e.at / indice.totalAT;
+                const razaoNT = taxaNT / taxaAT;
+                const razaoAT = taxaAT / taxaNT;
+                if (razaoNT >= 2.0) caracteristicasNT.push({ ...e, razao: razaoNT });
+                if (razaoAT >= 2.0) caracteristicasAT.push({ ...e, razao: razaoAT });
+            }
+        });
+
+        exclusivasNT.sort((a, b) => b.nt - a.nt);
+        exclusivasAT.sort((a, b) => b.at - a.at);
+        caracteristicasNT.sort((a, b) => b.razao - a.razao);
+        caracteristicasAT.sort((a, b) => b.razao - a.razao);
+
+        const resultado = {
+            exclusivasNT: exclusivasNT.slice(0, 150),
+            exclusivasAT: exclusivasAT.slice(0, 150),
+            caracteristicasNT: caracteristicasNT.slice(0, 150),
+            caracteristicasAT: caracteristicasAT.slice(0, 150)
+        };
+        indice.vocabCache[key] = resultado;
+        return resultado;
+    }
+
+    async function executarExploradorVocabulario() {
+        const versao = document.getElementById('versionSelect').value;
+        const indice = await obterOuCriarIndiceBusca(versao);
+        if (!indice) return;
+
+        const minFreqRaw = parseInt(document.getElementById('vocabMinFreq').value, 10);
+        const minFreq = isNaN(minFreqRaw) ? 5 : Math.min(Math.max(minFreqRaw, 2), 100);
+        document.getElementById('vocabMinFreq').value = minFreq;
+
+        const t0 = performance.now();
+        const dadosVocab = calcularVocabularioATNT(indice, minFreq);
+        const tempoMs = Math.max(0.1, performance.now() - t0);
+
+        ultimoVocabResult = { dadosVocab, minFreq, tempoMs };
+        tipoVisualizacaoAtual = 'diff-vocab';
+        document.getElementById('navButtons').style.display = 'none';
+        const pag = document.getElementById('chapterPagination');
+        if (pag) { pag.innerHTML = ''; pag.style.display = 'none'; }
+        atualizarBotaoLeitura(true);
+        renderizarExploradorVocabularioAtual();
+    }
+
+    function renderizarExploradorVocabularioAtual() {
+        if (!ultimoVocabResult) return;
+        const { dadosVocab, minFreq, tempoMs } = ultimoVocabResult;
+        const mode = document.getElementById('vocabModeSelect').value;
+        const filtro = normalizarTexto(document.getElementById('vocabFilterText').value.trim());
+        const selectVersao = document.getElementById('versionSelect');
+        const nomeVersao = selectVersao.options[selectVersao.selectedIndex]?.text || '';
+
+        const filtrar = (arr) => filtro ? arr.filter(x => x.palavra.includes(filtro)) : arr;
+
+        const listaAT = filtrar(mode === 'exclusivas' ? dadosVocab.exclusivasAT : dadosVocab.caracteristicasAT);
+        const listaNT = filtrar(mode === 'exclusivas' ? dadosVocab.exclusivasNT : dadosVocab.caracteristicasNT);
+
+        const titulo = mode === 'exclusivas'
+            ? 'Palavras Exclusivas: AT × NT'
+            : 'Palavras Mais Características: AT × NT';
+        const descAT = mode === 'exclusivas'
+            ? `Aparecem ao menos ${minFreq}× no Antigo Testamento e 0× no Novo.`
+            : 'Proporcionalmente muito mais frequentes no Antigo Testamento.';
+        const descNT = mode === 'exclusivas'
+            ? `Aparecem ao menos ${minFreq}× no Novo Testamento e 0× no Antigo.`
+            : 'Proporcionalmente muito mais frequentes no Novo Testamento.';
+
+        const renderLista = (arr, lado) => {
+            if (!arr.length) return `<p style="font-size: 0.9rem; color: var(--text-muted); padding: 12px 0;">Nenhum termo encontrado com este filtro.</p>`;
+            return arr.map(e => {
+                const stat = mode === 'exclusivas'
+                    ? `${lado === 'AT' ? e.at : e.nt}×`
+                    : `${e.razao.toFixed(1).replace('.', ',')}× (AT:${e.at} · NT:${e.nt})`;
+                return `
+                    <button type="button" class="vocab-item-btn" onclick="pesquisarPalavraExata('${e.palavra}')">
+                        <span class="vocab-word">${escapeHtml(e.palavra)}</span>
+                        <span class="vocab-stat">${stat}</span>
+                    </button>
+                `;
+            }).join('');
+        };
+
+        document.getElementById('results').innerHTML = `
+            <div class="search-results-header">
+                <div>
+                    <div class="search-results-title">${titulo}</div>
+                    <div class="search-results-meta">Análise em ${tempoMs.toFixed(1).replace('.', ',')} ms · ${escapeHtml(nomeVersao)} · Clique em qualquer palavra para ver os versículos</div>
+                </div>
+                <button type="button" class="btn-outline-action" onclick="resetarPagina()">Fechar</button>
+            </div>
+            <div class="vocab-columns">
+                <div class="vocab-col">
+                    <h4>Antigo Testamento (${listaAT.length})</h4>
+                    <div class="vocab-col-desc">${descAT}</div>
+                    <div class="vocab-list">${renderLista(listaAT, 'AT')}</div>
+                </div>
+                <div class="vocab-col">
+                    <h4>Novo Testamento (${listaNT.length})</h4>
+                    <div class="vocab-col-desc">${descNT}</div>
+                    <div class="vocab-list">${renderLista(listaNT, 'NT')}</div>
+                </div>
+            </div>
+        `;
+    }
+
+    function pesquisarPalavraExata(palavra) {
+        definirModoBusca('palavras');
+        document.getElementById('searchInput').value = palavra;
+        document.getElementById('searchMatchMode').value = 'exata';
+        document.getElementById('searchTestamentScope').value = 'comparar';
+        document.getElementById('searchBookFilter').value = '';
+        atualizarBotaoLimpar();
+        executarBuscaPalavras(palavra, { forcarComparar: true });
+    }
+
+    // ======== PÁGINA INICIAL / RESET ========
     function resetarPagina() {
         fecharMenuVersiculo();
+        estadoAtual = { abrev: '', capitulo: 1, totalCapitulos: 1, versiculoInicio: null, versiculoFim: null };
+        tipoVisualizacaoAtual = 'inicio';
+        versiculosCapituloAtual = [];
         document.getElementById('searchInput').value = '';
+        atualizarBotaoLimpar();
         document.getElementById('results').innerHTML = `
             <div class="welcome-msg">
                 <div style="font-size: 1.85rem; font-weight: 800; color: var(--primary-color); margin-bottom: 8px; letter-spacing: -0.5px;">Ministério 50+</div>
-                <h3 style="color: var(--text-main); font-size: 1.35rem; font-weight: 700; margin-bottom: 16px;">Bem-vindo(a) á Leitura bíblica</h3>
-                <p>Encontre qualquer passagem da Bíblia de forma rápida, acessível e confortável.</p>
+                <h3 style="color: var(--text-main); font-size: 1.35rem; font-weight: 700; margin-bottom: 16px;">Bem-vindo(a) à Leitura Bíblica</h3>
+                <p>Encontre qualquer passagem ou palavra da Bíblia de forma rápida, acessível e confortável.</p>
                 <p style="margin-top: 14px;"><strong>Como você pode pesquisar:</strong></p>
                 <ul>
-                    <li><strong>Pelo Microfone 🎤:</strong> Toque no ícone de microfone e fale o livro e capítulo (ex: <em>"Salmo 23"</em>).</li>
-                    <li><strong>Pelo Índice de Livros abaixo:</strong> Clique em qualquer livro (ex: <em>Salmos</em>, <em>João</em>) para abrir os capítulos.</li>
-                    <li><strong>Livro e Capítulo:</strong> <em>Gênesis 1</em> ou <em>Salmo 23</em></li>
-                    <li><strong>Livro, Cap. e Versículo:</strong> <em>João 3:16</em></li>
-                    <li><strong>Intervalo de Versículos:</strong> <em>Romanos 8:1-5</em></li>
+                    <li><strong>Referência direta:</strong> <em>Gênesis 1</em>, <em>Salmo 23</em>, <em>João 3:16</em> ou <em>Romanos 8:1-5</em></li>
+                    <li><strong>Palavras e frases:</strong> Digite um termo (ex: <em>amor</em>, <em>o Senhor é o meu pastor</em>) ou use a aba <em>Palavras no Texto</em>.</li>
+                    <li><strong>Diferenças AT × NT:</strong> Compare termos ou descubra palavras exclusivas do Antigo e do Novo Testamento.</li>
+                    <li><strong>Pelo Microfone:</strong> Toque no ícone de microfone e fale o livro e capítulo desejado.</li>
+                    <li><strong>Pelo Índice de Livros abaixo:</strong> Clique em qualquer livro para escolher o capítulo.</li>
                 </ul>
             </div>
         `;
@@ -1694,11 +3649,13 @@
             pagContainer.innerHTML = '';
             pagContainer.style.display = 'none';
         }
-        document.getElementById('readingContainer').style.display = 'block';
-        const toggleText = document.getElementById('toggleText');
-        const toggleIcon = document.getElementById('toggleIcon');
-        if (toggleText) toggleText.textContent = 'Recolher Leitura';
-        if (toggleIcon) toggleIcon.innerHTML = '<polyline points="18 15 12 9 6 15"></polyline>';
+        atualizarBotaoLeitura(true);
+        const titleElem = document.getElementById('chatAssistantTitle');
+        const descElem = document.getElementById('chatAssistantDesc');
+        if (titleElem && descElem) {
+            titleElem.textContent = 'Deseja conversar e pesquisar sobre a Bíblia?';
+            descElem.innerHTML = 'Aprofunde seu estudo bíblico com o assistente exclusivo da <strong>Igreja Batista Redenção</strong>.';
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1722,7 +3679,7 @@
         let gridHtml = '';
         for (let i = 1; i <= totalCaps; i++) {
             const activeClass = (estadoAtual.abrev === chaveCanon && estadoAtual.capitulo === i) ? 'active' : '';
-            gridHtml += `<button class="chapter-btn ${activeClass}" onclick="selecionarCapituloModal('${chaveCanon}', ${i})">${i}</button>`;
+            gridHtml += `<button type="button" class="chapter-btn ${activeClass}" onclick="selecionarCapituloModal('${chaveCanon}', ${i})">${i}</button>`;
         }
 
         document.getElementById('modalGridCapitulos').innerHTML = gridHtml;
@@ -1740,7 +3697,9 @@
         const limpa = abrev.toLowerCase().replace(/[\s\-_]/g, '');
         const chaveCanon = aliasesLivros[limpa] || limpa;
         const nomeReal = nomesLivros[chaveCanon] || abrev;
+        definirModoBusca('referencia');
         document.getElementById('searchInput').value = `${nomeReal} ${capitulo}`;
+        atualizarBotaoLimpar();
         buscarTexto();
     }
 
@@ -1754,10 +3713,14 @@
         fecharMenuVersiculo();
         const input = document.getElementById('searchInput').value.trim();
         const versao = document.getElementById('versionSelect').value;
-        if (!input) return mostrarToast("Por favor, digite uma referência bíblica.");
+        if (!input) return mostrarToast("Por favor, digite uma referência ou palavra bíblica.");
 
         const parsed = parseReferencia(input);
-        if (!parsed) return mostrarToast("Referência não reconhecida. Exemplos: 'Atos 2', 'João 3:16', 'Salmo 23', 'Gn 1'.");
+        if (!parsed) {
+            // Se não for uma referência, busca automaticamente a palavra/frase dentro da Bíblia!
+            definirModoBusca('palavras');
+            return executarBuscaPalavras(input);
+        }
 
         const dados = await carregarBiblia(versao);
         if (!dados) return;
@@ -1765,8 +3728,12 @@
         const livroObj = obterLivroObj(dados, parsed.abrev);
         if (!livroObj) return mostrarToast("Livro não encontrado.");
 
-        if (parsed.capitulo > livroObj.chapters.length) {
-            return mostrarToast(`O livro ${livroObj.name} contém apenas ${livroObj.chapters.length} capítulos.`);
+        if (parsed.capitulo < 1 || parsed.capitulo > livroObj.chapters.length) {
+            return mostrarToast(`O livro ${nomesLivros[parsed.abrev] || livroObj.name} contém apenas ${livroObj.chapters.length} capítulos.`);
+        }
+
+        if (parsed.vInicio && parsed.vInicio > livroObj.chapters[parsed.capitulo - 1].length) {
+            return mostrarToast(`${nomesLivros[parsed.abrev] || livroObj.name} ${parsed.capitulo} contém apenas ${livroObj.chapters[parsed.capitulo - 1].length} versículos.`);
         }
 
         estadoAtual = {
@@ -1776,13 +3743,9 @@
             versiculoInicio: parsed.vInicio,
             versiculoFim: parsed.vFim
         };
+        tipoVisualizacaoAtual = 'capitulo';
 
-        // Garantir que a leitura esteja visível e expandida
-        const readingContainer = document.getElementById('readingContainer');
-        readingContainer.style.display = 'block';
-        document.getElementById('btnToggleLeitura').innerHTML = 'Recolher 🔼';
-        document.getElementById('btnToggleLeitura').title = 'Recolher a leitura bíblica';
-
+        atualizarBotaoLeitura(true);
         renderizarCapitulo(livroObj, parsed.capitulo, parsed.vInicio, parsed.vFim);
     }
 
@@ -1790,28 +3753,26 @@
         if (!texto) return null;
         let t = texto.trim();
 
-        // Tratamento inequívoco para Jó
-        if (/\bjó\b/i.test(t) || /\bjob\b/i.test(t) || /\blivro\s+de\s+j[oó]\b/i.test(t)) {
-            t = t.replace(/\b(jó|job)\b/gi, 'job').replace(/\blivro\s+de\s+j[oó]\b/gi, 'job');
-        }
+        // Tratamento inequívoco para Jó (evita falha de \b com caractere acentuado "ó")
+        t = t.replace(/(^|[^\p{L}\p{N}])livro\s+de\s+j[oó](?=$|[^\p{L}\p{N}])/giu, '$1job')
+             .replace(/(^|[^\p{L}\p{N}])(jó|job)(?=$|[^\p{L}\p{N}])/giu, '$1job');
 
         let limpo = t.toLowerCase()
             .normalize("NFD")
             .replace(/[\u0300-\u036f]/g, "")
-            .replace(/[,.]/g, ':') // Suporte a João 3, 16 e João 3.16
-            .replace(/[°ºª]/g, ' '); // Suporte a ordinais 1ª, 1º, etc.
+            .replace(/(\d)\s*[,.]\s*(\d)/g, '$1:$2') // Somente entre dígitos: João 3, 16 / João 3.16
+            .replace(/[°ºª]/g, ' ');
 
         // Normalizar ordinais por extenso e numéricos
-        limpo = limpo.replace(/\b(primeir[oa]|1\s*[aoªº°]?|i)\s+/g, '1 ')
-                     .replace(/\b(segund[oa]|2\s*[aoªº°]?|ii)\s+/g, '2 ')
-                     .replace(/\b(terceir[oa]|3\s*[aoªº°]?|iii)\s+/g, '3 ');
+        limpo = limpo.replace(/\b(primeir[oa]|1\s*[ao]?|i)\s+/g, '1 ')
+                     .replace(/\b(segund[oa]|2\s*[ao]?|ii)\s+/g, '2 ')
+                     .replace(/\b(terceir[oa]|3\s*[ao]?|iii)\s+/g, '3 ');
 
         // Remover prefixos comuns de busca bíblica e comando de voz
         limpo = limpo.replace(/\b(evangelho\s+(de|do|segundo)\s+|carta\s+(de|aos?|a|para)\s+|epistola\s+(de|aos?|a|para)\s+|livro\s+(de|do|da|dos?)\s+|sao\s+|santo\s+|santa\s+)/g, '');
 
         limpo = limpo.replace(/\s+/g, ' ').trim();
-            
-        // Expressão regular com suporte a livros simples e compostos
+
         const match = limpo.match(/^(.*?)(?:\s+(\d+))?(?:\s*:\s*(\d+)(?:\s*-\s*(\d+))?)?$/);
         if (!match) return null;
 
@@ -1821,44 +3782,50 @@
         const abrev = aliasesLivros[strLivro];
         if (!abrev) return null;
 
+        let vInicio = match[3] ? parseInt(match[3], 10) : null;
+        let vFim = match[4] ? parseInt(match[4], 10) : vInicio;
+        if (vInicio && vFim && vFim < vInicio) {
+            const tmp = vInicio;
+            vInicio = vFim;
+            vFim = tmp;
+        }
+
         return {
             abrev: abrev,
-            capitulo: match[2] ? parseInt(match[2]) : 1,
-            vInicio: match[3] ? parseInt(match[3]) : null,
-            vFim: match[4] ? parseInt(match[4]) : (match[3] ? parseInt(match[3]) : null)
+            capitulo: match[2] ? parseInt(match[2], 10) : 1,
+            vInicio,
+            vFim
         };
     }
 
-    function renderizarCapitulo(livroObj, numCapitulo, vInicio, vFim) {
+    function renderizarCapitulo(livroObj, numCapitulo, vInicio, vFim, versiculoDestaque = null) {
         const limpa = livroObj.abbrev.toLowerCase().replace(/[\s\-_]/g, '');
         const chaveCanon = estadoAtual.abrev || aliasesLivros[limpa] || limpa;
         const nomeReal = nomesLivros[chaveCanon] || nomesLivros[limpa] || livroObj.name;
         const capituloArray = livroObj.chapters[numCapitulo - 1];
-        
+        if (!capituloArray) return;
+
         const selectVersao = document.getElementById('versionSelect');
-        const nomeVersao = selectVersao.options[selectVersao.selectedIndex] ? selectVersao.options[selectVersao.selectedIndex].text : 'Almeida Corrigida Fiel (ACF)';
+        const nomeVersao = selectVersao.options[selectVersao.selectedIndex]
+            ? selectVersao.options[selectVersao.selectedIndex].text
+            : 'Almeida Corrigida Fiel (ACF)';
 
         let tituloVersiculos = '';
-        let labelVersiculo = '';
         if (vInicio && vFim) {
-            if (vInicio === vFim) {
-                tituloVersiculos = ` : ${vInicio}`;
-                labelVersiculo = ` (Versículo ${vInicio})`;
-            } else {
-                tituloVersiculos = ` : ${vInicio}-${vFim}`;
-                labelVersiculo = ` (Versículos ${vInicio} a ${vFim})`;
-            }
+            tituloVersiculos = vInicio === vFim ? ` : ${vInicio}` : ` : ${vInicio}-${vFim}`;
         }
+
+        versiculosCapituloAtual = [];
 
         let html = `
             <div class="chapter-header-box">
                 <div class="chapter-header-info">
-                    <h2>${nomeReal} — Capítulo ${numCapitulo}${tituloVersiculos}</h2>
+                    <h2>${escapeHtml(nomeReal)} — Capítulo ${numCapitulo}${tituloVersiculos}</h2>
                     <div class="chapter-version-info">
-                        Versão: <strong>${nomeVersao}</strong>
+                        Versão: <strong>${escapeHtml(nomeVersao)}</strong>
                     </div>
                 </div>
-                <button class="btn-change-chapter" onclick="abrirSeletorCapitulosAtual()" title="Trocar de capítulo">
+                <button type="button" class="btn-change-chapter" onclick="abrirSeletorCapitulosAtual()" title="Trocar de capítulo">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                     Capítulos
                 </button>
@@ -1868,14 +3835,16 @@
         capituloArray.forEach((texto, index) => {
             const numVersiculo = index + 1;
             if (vInicio && (numVersiculo < vInicio || numVersiculo > vFim)) return;
-            
-            const textoEscapado = texto.replace(/'/g, "\\'").replace(/"/g, '&quot;');
-            
+
+            const safeIdx = versiculosCapituloAtual.length;
+            versiculosCapituloAtual.push({ livro: nomeReal, capitulo: numCapitulo, versiculo: numVersiculo, texto: String(texto || '') });
+            const highlightClass = (versiculoDestaque === numVersiculo) ? 'verse-highlight-jump' : '';
+
             html += `
-                <div class="verse-item" id="v-${numVersiculo}" onclick="abrirMenuVersiculo(event, '${nomeReal}', ${numCapitulo}, ${numVersiculo}, '${textoEscapado}')">
+                <div class="verse-item ${highlightClass}" id="v-${numVersiculo}" onclick="abrirMenuVersiculoPorIndice(event, ${safeIdx})">
                     <div class="verse-content">
                         <span class="verse-number">${numVersiculo}</span>
-                        <span class="verse-text">${texto}</span>
+                        <span class="verse-text">${escapeHtml(texto)}</span>
                     </div>
                 </div>
             `;
@@ -1888,73 +3857,79 @@
         const btnNext = document.getElementById('btnNextCap');
         const idxLivroAtual = mapCanonicoParaIndice[chaveCanon] !== undefined ? mapCanonicoParaIndice[chaveCanon] : ordemLivrosCanonicos.indexOf(chaveCanon);
 
-        // Configuração inteligente do botão Próximo Capítulo / Próximo Livro
         if (btnNext) {
             btnNext.disabled = false;
             if (numCapitulo < livroObj.chapters.length) {
                 btnNext.innerHTML = `Próximo Capítulo (${numCapitulo + 1}) &#8594;`;
                 btnNext.title = `Ir para ${nomeReal} capítulo ${numCapitulo + 1}`;
+            } else if (idxLivroAtual >= ordemLivrosCanonicos.length - 1 || chaveCanon === 'ap') {
+                btnNext.innerHTML = `Próximo Livro: Gênesis 1 &#8594;`;
+                btnNext.title = `Fim da Bíblia (Apocalipse). Avançar para o primeiro livro (Gênesis 1)`;
             } else {
-                // Último capítulo do livro alcançado
-                if (idxLivroAtual >= ordemLivrosCanonicos.length - 1 || chaveCanon === 'ap') {
-                    // Se for Apocalipse, sugere o primeiro livro (Gênesis 1)
-                    btnNext.innerHTML = `Próximo Livro: Gênesis 1 &#8594;`;
-                    btnNext.title = `Fim da Bíblia (Apocalipse). Sugestão: Avançar para o primeiro livro (Gênesis 1)`;
-                } else {
-                    const proxChave = ordemLivrosCanonicos[idxLivroAtual + 1];
-                    const proxNome = nomesLivros[proxChave] || 'Próximo Livro';
-                    btnNext.innerHTML = `Próximo Livro: ${proxNome} 1 &#8594;`;
-                    btnNext.title = `Fim de ${nomeReal}. Sugestão: Avançar para o próximo livro (${proxNome} 1)`;
-                }
+                const proxChave = ordemLivrosCanonicos[idxLivroAtual + 1];
+                const proxNome = nomesLivros[proxChave] || 'Próximo Livro';
+                btnNext.innerHTML = `Próximo Livro: ${escapeHtml(proxNome)} 1 &#8594;`;
+                btnNext.title = `Fim de ${nomeReal}. Avançar para o próximo livro (${proxNome} 1)`;
             }
         }
 
-        // Configuração inteligente do botão Capítulo Anterior / Livro Anterior
         if (btnPrev) {
             btnPrev.disabled = false;
             if (numCapitulo > 1) {
                 btnPrev.innerHTML = `&#8592; Capítulo Anterior (${numCapitulo - 1})`;
                 btnPrev.title = `Ir para ${nomeReal} capítulo ${numCapitulo - 1}`;
+            } else if (idxLivroAtual <= 0 || chaveCanon === 'gn') {
+                btnPrev.innerHTML = `&#8592; Livro Anterior: Apocalipse`;
+                btnPrev.title = `Início de Gênesis. Voltar para o último livro (Apocalipse)`;
             } else {
-                // Primeiro capítulo do livro alcançado
-                if (idxLivroAtual <= 0 || chaveCanon === 'gn') {
-                    btnPrev.innerHTML = `&#8592; Livro Anterior: Apocalipse`;
-                    btnPrev.title = `Início de Gênesis. Voltar para o último livro (Apocalipse)`;
-                } else {
-                    const antChave = ordemLivrosCanonicos[idxLivroAtual - 1];
-                    const antNome = nomesLivros[antChave] || 'Livro Anterior';
-                    btnPrev.innerHTML = `&#8592; Livro Anterior: ${antNome}`;
-                    btnPrev.title = `Início de ${nomeReal}. Voltar para o livro anterior (${antNome})`;
-                }
+                const antChave = ordemLivrosCanonicos[idxLivroAtual - 1];
+                const antNome = nomesLivros[antChave] || 'Livro Anterior';
+                btnPrev.innerHTML = `&#8592; Livro Anterior: ${escapeHtml(antNome)}`;
+                btnPrev.title = `Início de ${nomeReal}. Voltar para o livro anterior (${antNome})`;
             }
         }
 
         renderizarPaginacaoCapitulos(nomeReal, livroObj.chapters.length, numCapitulo);
         atualizarCardAssistenteConversa(nomeReal, numCapitulo);
-        window.scrollTo({ top: document.getElementById('readingContainer').offsetTop - 20, behavior: 'smooth' });
+
+        if (versiculoDestaque) {
+            setTimeout(() => {
+                const el = document.getElementById(`v-${versiculoDestaque}`);
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    setTimeout(() => el.classList.remove('verse-highlight-jump'), 3200);
+                }
+            }, 60);
+        } else {
+            window.scrollTo({ top: Math.max(0, document.getElementById('readingContainer').offsetTop - 20), behavior: 'smooth' });
+        }
     }
 
-    function atualizarCardAssistenteConversa(nomeLivro, capitulo) {
+    function atualizarCardAssistenteConversa(nomeLivro, capitulo, temaBusca = '') {
         const titleElem = document.getElementById('chatAssistantTitle');
         const descElem = document.getElementById('chatAssistantDesc');
-        if (titleElem && descElem) {
-            if (nomeLivro && capitulo) {
-                titleElem.textContent = `Deseja aprofundar seu estudo em ${nomeLivro} ${capitulo}?`;
-                descElem.innerHTML = `Converse, tire dúvidas e faça pesquisas sobre este texto ou outros temas bíblicos com o assistente exclusivo da <strong>Igreja Batista Redenção</strong>.`;
-            } else if (nomeLivro) {
-                titleElem.textContent = `Deseja aprofundar seu estudo em ${nomeLivro}?`;
-                descElem.innerHTML = `Converse e faça pesquisas sobre o livro de ${nomeLivro} com o assistente da <strong>Igreja Batista Redenção</strong>.`;
-            }
+        if (!titleElem || !descElem) return;
+
+        if (temaBusca) {
+            titleElem.textContent = `Deseja aprofundar seu estudo sobre "${temaBusca}"?`;
+            descElem.innerHTML = `Converse e pesquise sobre este tema bíblico com o assistente exclusivo da <strong>Igreja Batista Redenção</strong>.`;
+        } else if (nomeLivro && capitulo) {
+            titleElem.textContent = `Deseja aprofundar seu estudo em ${nomeLivro} ${capitulo}?`;
+            descElem.innerHTML = `Converse, tire dúvidas e faça pesquisas sobre este texto ou outros temas bíblicos com o assistente exclusivo da <strong>Igreja Batista Redenção</strong>.`;
+        } else if (nomeLivro) {
+            titleElem.textContent = `Deseja aprofundar seu estudo em ${nomeLivro}?`;
+            descElem.innerHTML = `Converse e faça pesquisas sobre o livro de ${escapeHtml(nomeLivro)} com o assistente da <strong>Igreja Batista Redenção</strong>.`;
         }
     }
 
     function abrirPaginaConversa() {
-        let params = [];
-        const limpa = (estadoAtual.abrev || '').toLowerCase().replace(/[\s\-_]/g, '');
-        const chaveCanon = aliasesLivros[limpa] || limpa;
-        const nomeReal = nomesLivros[chaveCanon] || estadoAtual.abrev;
-
-        if (nomeReal) {
+        const params = [];
+        if (tipoVisualizacaoAtual === 'busca' && ultimaBusca.termo) {
+            params.push(`tema=${encodeURIComponent(ultimaBusca.termo)}`);
+        } else if (estadoAtual.abrev) {
+            const limpa = estadoAtual.abrev.toLowerCase().replace(/[\s\-_]/g, '');
+            const chaveCanon = aliasesLivros[limpa] || limpa;
+            const nomeReal = nomesLivros[chaveCanon] || estadoAtual.abrev;
             params.push(`livro=${encodeURIComponent(nomeReal)}`);
             if (estadoAtual.capitulo) {
                 params.push(`cap=${encodeURIComponent(estadoAtual.capitulo)}`);
@@ -1972,7 +3947,7 @@
     function renderizarPaginacaoCapitulos(nomeLivro, totalCaps, capAtual) {
         const pagContainer = document.getElementById('chapterPagination');
         if (!pagContainer) return;
-        
+
         if (!totalCaps || totalCaps <= 0) {
             pagContainer.innerHTML = '';
             pagContainer.style.display = 'none';
@@ -1983,7 +3958,7 @@
             <div class="chapter-pagination-header">
                 <div class="chapter-pagination-title">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-                    Capítulos de ${nomeLivro}
+                    Capítulos de ${escapeHtml(nomeLivro)}
                 </div>
                 <div class="chapter-pagination-count">${totalCaps} cap${totalCaps > 1 ? 's' : ''}</div>
             </div>
@@ -1992,7 +3967,7 @@
 
         for (let i = 1; i <= totalCaps; i++) {
             const isActive = (i === capAtual) ? 'active' : '';
-            html += `<button type="button" class="chapter-num-link ${isActive}" onclick="irParaCapitulo(${i})" title="${nomeLivro} — Capítulo ${i}" id="cap-link-${i}">${i}</button>`;
+            html += `<button type="button" class="chapter-num-link ${isActive}" onclick="irParaCapitulo(${i})" title="${escapeHtml(nomeLivro)} — Capítulo ${i}" id="cap-link-${i}">${i}</button>`;
         }
 
         html += `</div>`;
@@ -2006,6 +3981,7 @@
         const chaveCanon = aliasesLivros[limpa] || limpa;
         const nomeReal = nomesLivros[chaveCanon] || abrev;
         document.getElementById('searchInput').value = `${nomeReal} ${capitulo}`;
+        atualizarBotaoLimpar();
         await buscarTexto();
     }
 
@@ -2024,22 +4000,31 @@
         estadoAtual.totalCapitulos = livroObj.chapters.length;
         estadoAtual.versiculoInicio = null;
         estadoAtual.versiculoFim = null;
+        tipoVisualizacaoAtual = 'capitulo';
 
         renderizarCapitulo(livroObj, numCapitulo, null, null);
         const limpa = estadoAtual.abrev.toLowerCase().replace(/[\s\-_]/g, '');
         const chaveCanon = aliasesLivros[limpa] || limpa;
         const nomeLivro = nomesLivros[chaveCanon] || livroObj.name;
         document.getElementById('searchInput').value = `${nomeLivro} ${numCapitulo}`;
+        atualizarBotaoLimpar();
     }
 
-    // Menu Suspenso de Contexto ao Tocar no Versículo
+    // Menu Suspenso de Contexto ao Tocar no Versículo (seguro contra aspas/XSS)
+    function abrirMenuVersiculoPorIndice(event, idx) {
+        const reg = versiculosCapituloAtual[idx];
+        if (!reg) return;
+        abrirMenuVersiculo(event, reg.livro, reg.capitulo, reg.versiculo, reg.texto);
+    }
+
     function abrirMenuVersiculo(event, livro, capitulo, versiculo, texto) {
         event.stopPropagation();
         const menu = document.getElementById('versePopoverMenu');
         const versoElem = document.getElementById(`v-${versiculo}`);
-        
+        if (!versoElem) return;
+
         document.querySelectorAll('.verse-item').forEach(el => el.classList.remove('selected'));
-        
+
         if (versiculoSelecionadoParaAcao && versiculoSelecionadoParaAcao.versiculo === versiculo && menu.classList.contains('active')) {
             fecharMenuVersiculo();
             return;
@@ -2053,17 +4038,16 @@
         menu.style.display = 'flex';
         menu.classList.add('active');
 
-        // Posicionamento inteligente
         const rect = versoElem.getBoundingClientRect();
-        const menuWidth = 200;
-        const menuHeight = menu.offsetHeight || 100;
-        
-        let left = rect.right - menuWidth - 10;
-        if (left < 10) left = rect.left + 10;
-        
-        let top = rect.bottom + window.scrollY - 15;
-        if (top + menuHeight > document.body.offsetHeight - 20) {
-            top = rect.top + window.scrollY - menuHeight + 5;
+        const menuWidth = menu.offsetWidth || 200;
+        const menuHeight = menu.offsetHeight || 110;
+
+        let left = rect.right + window.scrollX - menuWidth - 10;
+        if (left < window.scrollX + 10) left = rect.left + window.scrollX + 10;
+
+        let top = rect.bottom + window.scrollY - 12;
+        if (top + menuHeight > document.documentElement.scrollHeight - 20) {
+            top = rect.top + window.scrollY - menuHeight + 6;
         }
 
         menu.style.left = `${Math.max(10, left)}px`;
@@ -2083,7 +4067,7 @@
     function executarAcaoPopover(acao) {
         if (!versiculoSelecionadoParaAcao) return;
         const { livro, capitulo, versiculo, texto } = versiculoSelecionadoParaAcao;
-        
+
         if (acao === 'copiar') {
             copiarVersiculo(livro, capitulo, versiculo, texto);
         } else if (acao === 'whatsapp') {
@@ -2093,24 +4077,27 @@
     }
 
     function copiarVersiculo(livro, capitulo, versiculo, texto) {
-        const versao = document.getElementById('versionSelect').options[document.getElementById('versionSelect').selectedIndex].text;
+        const selectVersao = document.getElementById('versionSelect');
+        const versao = selectVersao.options[selectVersao.selectedIndex]?.text || '';
         const textoFormatado = `"${texto.trim()}"\n— ${livro} ${capitulo}:${versiculo} (${versao.split(' ')[0]})`;
-        
+
         navigator.clipboard.writeText(textoFormatado).then(() => {
-            mostrarToast("Versículo copiado com sucesso! 📋");
+            mostrarToast("Versículo copiado com sucesso!");
         }).catch(() => {
             mostrarToast("Não foi possível copiar o texto.");
         });
     }
 
     function compartilharWhatsApp(livro, capitulo, versiculo, texto) {
-        const versao = document.getElementById('versionSelect').options[document.getElementById('versionSelect').selectedIndex].text;
+        const selectVersao = document.getElementById('versionSelect');
+        const versao = selectVersao.options[selectVersao.selectedIndex]?.text || '';
         const textoFormatado = `*${livro} ${capitulo}:${versiculo}*\n"${texto.trim()}"\n_(${versao})_`;
         const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(textoFormatado)}`;
-        window.open(url, '_blank');
+        window.open(url, '_blank', 'noopener,noreferrer');
     }
 
     async function navegarCapitulo(direcao) {
+        if (tipoVisualizacaoAtual !== 'capitulo' || !estadoAtual.abrev) return;
         fecharMenuVersiculo();
         const limpa = (estadoAtual.abrev || '').toLowerCase().replace(/[\s\-_]/g, '');
         const chaveCanon = aliasesLivros[limpa] || limpa;
@@ -2126,36 +4113,30 @@
         const totalCaps = livroObj.chapters.length;
 
         if (direcao > 0) {
-            // Avançar
             if (estadoAtual.capitulo < totalCaps) {
                 irParaCapitulo(estadoAtual.capitulo + 1);
             } else {
-                // Último capítulo do livro: sugerir e avançar para o próximo livro
                 let proxChave;
                 if (idxLivroAtual >= ordemLivrosCanonicos.length - 1 || chaveCanon === 'ap') {
                     proxChave = 'gn';
-                    mostrarToast("📖 Fim de Apocalipse alcançado! Avançando para o 1º livro: Gênesis 1");
+                    mostrarToast("Fim de Apocalipse alcançado! Avançando para Gênesis 1");
                 } else {
                     proxChave = ordemLivrosCanonicos[idxLivroAtual + 1];
-                    const nomeProx = nomesLivros[proxChave];
-                    mostrarToast(`📖 Fim de ${nomesLivros[chaveCanon] || livroObj.name}! Avançando para ${nomeProx} 1`);
+                    mostrarToast(`Fim de ${nomesLivros[chaveCanon] || livroObj.name}! Avançando para ${nomesLivros[proxChave]} 1`);
                 }
                 await abrirLivroECapitulo(proxChave, 1);
             }
         } else if (direcao < 0) {
-            // Voltar
             if (estadoAtual.capitulo > 1) {
                 irParaCapitulo(estadoAtual.capitulo - 1);
             } else {
-                // Primeiro capítulo do livro: voltar para o livro anterior
                 let antChave;
                 if (idxLivroAtual <= 0 || chaveCanon === 'gn') {
                     antChave = 'ap';
-                    mostrarToast("📖 Início de Gênesis alcançado! Voltando para Apocalipse");
+                    mostrarToast("Início de Gênesis alcançado! Voltando para Apocalipse");
                 } else {
                     antChave = ordemLivrosCanonicos[idxLivroAtual - 1];
-                    const nomeAnt = nomesLivros[antChave];
-                    mostrarToast(`📖 Voltando para o livro anterior: ${nomeAnt}`);
+                    mostrarToast(`Voltando para o livro anterior: ${nomesLivros[antChave]}`);
                 }
                 const antLivroObj = obterLivroObj(dados, antChave);
                 const capDestino = antLivroObj ? antLivroObj.chapters.length : 1;
@@ -2164,9 +4145,23 @@
         }
     }
 
-    function aoMudarVersao() {
-        if (estadoAtual.abrev) {
-            buscarTexto();
+    async function aoMudarVersao() {
+        const versao = document.getElementById('versionSelect').value;
+        if (tipoVisualizacaoAtual === 'capitulo' && estadoAtual.abrev) {
+            const dados = await carregarBiblia(versao);
+            if (!dados) return;
+            const livroObj = obterLivroObj(dados, estadoAtual.abrev);
+            if (!livroObj) return;
+            const capValido = Math.min(estadoAtual.capitulo, livroObj.chapters.length);
+            estadoAtual.capitulo = capValido;
+            estadoAtual.totalCapitulos = livroObj.chapters.length;
+            renderizarCapitulo(livroObj, capValido, estadoAtual.versiculoInicio, estadoAtual.versiculoFim);
+        } else if (tipoVisualizacaoAtual === 'busca' && ultimaBusca.termo) {
+            await executarBuscaPalavras(ultimaBusca.termo);
+        } else if (tipoVisualizacaoAtual === 'diff-dois') {
+            await executarComparacaoDoisTermos();
+        } else if (tipoVisualizacaoAtual === 'diff-vocab') {
+            await executarExploradorVocabulario();
         }
     }
 
@@ -2177,7 +4172,8 @@
     function inicializarReconhecimentoVoz() {
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SpeechRecognition) {
-            document.getElementById('btnMic').style.display = 'none';
+            const mic = document.getElementById('btnMic');
+            if (mic) mic.style.display = 'none';
             return;
         }
 
@@ -2189,14 +4185,15 @@
         recognition.onstart = () => {
             gravandoVoz = true;
             document.getElementById('btnMic').classList.add('listening');
-            mostrarToast("🎤 Ouvindo... Diga a passagem (ex: 'Salmo 23' ou 'João 3:16')");
+            mostrarToast("Ouvindo... Diga a passagem ou palavra desejada");
         };
 
         recognition.onresult = (event) => {
             const transcricao = event.results[0][0].transcript;
             document.getElementById('searchInput').value = transcricao;
-            mostrarToast(`Passagem identificada: "${transcricao}"`);
-            buscarTexto();
+            atualizarBotaoLimpar();
+            mostrarToast(`Identificado: "${transcricao}"`);
+            executarAcaoBuscaPrincipal();
         };
 
         recognition.onerror = (event) => {
@@ -2241,7 +4238,7 @@
         if (btn) btn.classList.remove('listening');
     }
 
-    // Fechar menu ao tocar fora ou ao rolar
+    // Fechar menu ao tocar fora
     document.addEventListener('click', (e) => {
         if (!e.target.closest('#versePopoverMenu') && !e.target.closest('.verse-item')) {
             fecharMenuVersiculo();
@@ -2250,16 +4247,31 @@
 
     window.addEventListener('scroll', () => {
         const btn = document.getElementById("btnFloatTop");
-        if (window.scrollY > 280) {
-            btn.style.display = "flex";
-        } else {
-            btn.style.display = "none";
+        if (btn) {
+            btn.style.display = window.scrollY > 280 ? "flex" : "none";
         }
     }, { passive: true });
 
     document.addEventListener('keydown', (e) => {
-        if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT') return;
-        if (e.key === 'ArrowLeft') {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            toggleBuscador(true);
+            document.getElementById('searchInput').focus();
+            return;
+        }
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') {
+            if (e.key === 'Escape') {
+                fecharModalCapitulos();
+                fecharMenuVersiculo();
+            }
+            return;
+        }
+        if (e.key === '/') {
+            e.preventDefault();
+            toggleBuscador(true);
+            document.getElementById('searchInput').focus();
+        } else if (e.key === 'ArrowLeft') {
             navegarCapitulo(-1);
         } else if (e.key === 'ArrowRight') {
             navegarCapitulo(1);
@@ -2269,103 +4281,34 @@
         }
     });
 
-    document.getElementById("searchInput").addEventListener("keypress", function(event) {
-        if (event.key === "Enter") {
-            event.preventDefault();
-            buscarTexto();
-        }
-    });
-
-    async function processarRotaUrlExterna() {
-        // Suporta tanto pathname: /joao/3/16 ou /joao/3/16/18
-        // quanto hash/query: #/joao/3/16 ou ?ref=joao/3/16
-        let pathStr = window.location.pathname;
-
-        // Se estiver na raiz e tiver hash ou parâmetro de busca
-        if (window.location.hash && window.location.hash.length > 1) {
-            pathStr = window.location.hash.replace(/^#\/?/, '/');
-        } else {
-            const params = new URLSearchParams(window.location.search);
-            if (params.get('ref')) {
-                pathStr = '/' + params.get('ref').replace(/^\//, '');
-            } else if (params.get('livro')) {
-                const l = params.get('livro');
-                const c = params.get('cap') || params.get('capitulo') || '1';
-                const vi = params.get('vi') || params.get('vInicio') || '';
-                const vf = params.get('vf') || params.get('vFim') || '';
-                pathStr = `/${l}/${c}${vi ? '/' + vi : ''}${vf ? '/' + vf : ''}`;
+    const searchInputEl = document.getElementById("searchInput");
+    if (searchInputEl) {
+        searchInputEl.addEventListener("input", atualizarBotaoLimpar);
+        searchInputEl.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                executarAcaoBuscaPrincipal();
             }
-        }
-
-        // Limpar parâmetros de rota e decodificar URI
-        try {
-            pathStr = decodeURIComponent(pathStr);
-        } catch (e) {}
-
-        const partes = pathStr.split('/').filter(p => {
-            if (!p || p.trim() === '' || p === 'index.html') return false;
-            const pNorm = p.toLowerCase().replace(/[\-_]/g, '');
-            // Ignorar nome de subpasta do GitHub Pages como 'buscadorbiblico50mais'
-            if (pNorm.includes('buscadorbiblico')) return false;
-            return true;
         });
-        if (partes.length >= 2) {
-            const livroRaw = partes[0].trim();
-            const capRaw = partes[1].trim();
-            const vIniRaw = partes[2] ? partes[2].trim() : null;
-            const vFimRaw = partes[3] ? partes[3].trim() : null;
-
-            // Ignorar rotas de páginas conhecidas como chat, estudo, api
-            if (['chat', 'chat.html', 'estudo', 'estudo.html', 'pesquisa', 'api'].includes(livroRaw.toLowerCase())) {
-                return;
-            }
-
-            const cap = parseInt(capRaw);
-            if (isNaN(cap)) return;
-
-            let refFormatada = `${livroRaw} ${cap}`;
-            if (vIniRaw && !isNaN(parseInt(vIniRaw))) {
-                if (vFimRaw && !isNaN(parseInt(vFimRaw))) {
-                    refFormatada += `:${vIniRaw}-${vFimRaw}`;
-                } else {
-                    refFormatada += `:${vIniRaw}`;
-                }
-            }
-
-            const inputElem = document.getElementById('searchInput');
-            if (inputElem) {
-                inputElem.value = refFormatada;
-            }
-            await buscarTexto();
-
-            // Rolar até o versículo se especificado
-            if (vIniRaw) {
-                setTimeout(() => {
-                    const elVerso = document.getElementById(`v-${vIniRaw}`);
-                    if (elVerso) {
-                        elVerso.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        elVerso.classList.add('selected');
-                        setTimeout(() => elVerso.classList.remove('selected'), 3000);
-                    }
-                }, 400);
-            }
-        }
     }
 
+    ['compareTermA', 'compareTermB'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    executarComparacaoDoisTermos();
+                }
+            });
+        }
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
+        popularFiltroLivros();
         carregarPreferencias();
         inicializarReconhecimentoVoz();
-        processarRotaUrlExterna();
-    });
-
-    // Escuta alterações manuais do hash na barra de endereço (ex: mudar de #/joao/3/17 para #/sl/23 e dar Enter)
-    window.addEventListener('hashchange', () => {
-        processarRotaUrlExterna();
-    });
-
-    // Escuta navegação no histórico (voltar/avançar do navegador)
-    window.addEventListener('popstate', () => {
-        processarRotaUrlExterna();
+        atualizarBotaoLimpar();
     });
 </script>
 </body>

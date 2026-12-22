@@ -4,9 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Conversa e Estudo Bíblico — Ministério 50+ | Igreja Batista Redenção</title>
+    <meta name="description" content="Página de conversa e estudo bíblico do Ministério 50+ com o assistente da Igreja Batista Redenção.">
+    <meta property="og:title" content="Conversa e Estudo Bíblico — Ministério 50+">
+    <meta property="og:description" content="Prepare perguntas e aprofunde seu estudo bíblico com o assistente da Igreja Batista Redenção.">
     
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="logo50mais.png">
+    <link rel="shortcut icon" href="logo50mais.png" type="image/png">
+    <link rel="apple-touch-icon" href="logo50mais.png">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -369,7 +373,7 @@
 
         /* Caixa de Pergunta e Voz */
         .query-box-container {
-            margin-bottom: 26px;
+            margin-bottom: 24px;
         }
         .query-textarea-wrapper {
             position: relative;
@@ -377,10 +381,11 @@
         }
         .query-textarea {
             width: 100%;
-            min-height: 120px;
+            min-height: 160px;
             padding: 16px 50px 16px 16px;
-            font-family: 'Merriweather', serif;
-            font-size: 1.05rem;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 0.95rem;
+            font-weight: 400;
             line-height: 1.6;
             background: var(--card-bg);
             color: var(--text-main);
@@ -393,6 +398,11 @@
         .query-textarea:focus {
             border-color: var(--primary-color);
             box-shadow: 0 0 0 3px rgba(47, 111, 78, 0.15);
+        }
+        .query-textarea::placeholder {
+            font-weight: 400;
+            font-size: 0.92rem;
+            color: var(--text-muted);
         }
         .btn-mic-inside {
             position: absolute;
@@ -450,11 +460,10 @@
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
-            margin-bottom: 24px;
+            margin-bottom: 28px;
         }
         .btn-send-main {
-            flex: 2;
-            min-width: 240px;
+            width: 100%;
             padding: 16px 24px;
             background: var(--primary-color);
             color: #ffffff;
@@ -477,25 +486,22 @@
             box-shadow: var(--shadow-md);
             color: #ffffff;
         }
-        .btn-copy-prompt, .btn-clear-prompt {
-            padding: 16px 20px;
-            background: var(--verse-bg);
-            color: var(--text-main);
-            border: 1.5px solid var(--border-color);
-            border-radius: var(--radius-md);
-            font-size: 0.95rem;
+        .btn-use-history {
+            padding: 6px 12px;
+            background: var(--card-bg);
+            color: var(--primary-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.85rem;
             font-weight: 700;
             cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
+            flex-shrink: 0;
             transition: all 0.2s;
         }
-        .btn-copy-prompt:hover, .btn-clear-prompt:hover {
-            background: var(--primary-light);
+        .btn-use-history:hover {
+            background: var(--primary-color);
             border-color: var(--primary-color);
-            color: var(--primary-color);
+            color: #ffffff;
         }
 
         /* Histórico de Perguntas Recentes */
@@ -583,7 +589,6 @@
         }
 
         /* Modo de Leitura em Negrito */
-        body.reading-bold .query-textarea,
         body.reading-bold .context-title,
         body.reading-bold .guide-box,
         body.reading-bold .topic-card-desc,
@@ -622,7 +627,7 @@
             .btn-back-home { justify-content: center; }
             .topics-grid { grid-template-columns: 1fr; }
             .action-buttons-row { flex-direction: column; }
-            .btn-chat-primary, .btn-copy-prompt { width: 100%; }
+            .btn-send-main { width: 100%; }
         }
     </style>
 </head>
@@ -651,7 +656,7 @@
                 <img src="logo50mais.png" alt="Logo Ministério 50+" class="brand-logo" onerror="this.onerror=null; this.src='favicon.ico';">
             </span>
             Buscador bíblico Ministério 50+
-            <span class="app-version-tag">v1.3.0</span>
+            <span class="app-version-tag">v1.4.0</span>
         </h1>
         <div class="page-subtitle">Estudo & Conversa Bíblica — Igreja Batista Redenção</div>
     </header>
@@ -761,7 +766,47 @@
         </div>
     </div>
 
-    <!-- Sugestões Rápidas de Estudo -->
+    <!-- Caixa Principal de Mensagem / Pergunta -->
+    <div class="query-box-container">
+        <div class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>Sua Pergunta ou Tema de Pesquisa:</span>
+        </div>
+
+        <div class="query-textarea-wrapper">
+            <textarea id="queryTextarea" class="query-textarea" placeholder="Digite sua pergunta ou clique no microfone para falar... (Ex: 'Gostaria de entender a mensagem principal de João 3 e como aplicar hoje')"></textarea>
+            <button class="btn-mic-inside" id="btnMic" onclick="alternarGravacaoVoz()" title="Falar pergunta pelo microfone">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+            </button>
+        </div>
+
+        <!-- Garantia de Destino da Pesquisa -->
+        <div class="source-guarantee-banner">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <div>
+                Todas as respostas são fundamentadas nas Escrituras Sagradas e alinhadas aos princípios da <strong>Igreja Batista Redenção</strong>.
+            </div>
+        </div>
+
+        <!-- Botões de Ação -->
+        <div class="action-buttons-row">
+            <button class="btn-send-main" id="btnEnviarChatGPT" onclick="enviarParaChatGPT()" title="Enviar pergunta e abrir diretamente no assistente oficial da Igreja Batista Redenção no ChatGPT">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                <span>Enviar Pergunta para o ChatGPT</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Sugestões Rápidas de Estudo (Ideias de Pesquisa e Perguntas Prontas) -->
     <div class="section-title">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
@@ -813,62 +858,6 @@
         </div>
     </div>
 
-    <!-- Caixa Principal de Mensagem / Pergunta -->
-    <div class="query-box-container">
-        <div class="section-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-            <span>Sua Pergunta ou Tema de Pesquisa:</span>
-        </div>
-
-        <div class="query-textarea-wrapper">
-            <textarea id="queryTextarea" class="query-textarea" placeholder="Digite sua pergunta ou clique no microfone para falar... (Ex: 'Gostaria de entender a mensagem principal de João 3 e como aplicar hoje')"></textarea>
-            <button class="btn-mic-inside" id="btnMic" onclick="alternarGravacaoVoz()" title="Falar pergunta pelo microfone">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
-            </button>
-        </div>
-
-        <!-- Garantia de Destino da Pesquisa -->
-        <div class="source-guarantee-banner">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="16" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
-            <div>
-                Todas as respostas são fundamentadas nas Escrituras Sagradas e alinhadas aos princípios da <strong>Igreja Batista Redenção</strong>.
-            </div>
-        </div>
-
-        <!-- Botões de Ação -->
-        <div class="action-buttons-row">
-            <button class="btn-send-main" id="btnEnviarChatGPT" onclick="enviarParaChatGPT()" title="Enviar pergunta e abrir diretamente no assistente oficial da Igreja Batista Redenção no ChatGPT">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="22" y1="2" x2="11" y2="13"></line>
-                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                </svg>
-                <span>Enviar Pergunta para o ChatGPT</span>
-            </button>
-
-            <button class="btn-copy-prompt" onclick="copiarPergunta()" title="Copiar o texto da pergunta">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                <span>Copiar</span>
-            </button>
-
-            <button class="btn-clear-prompt" onclick="limparPergunta()" title="Limpar o campo de pergunta">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="3 6 5 6 21 6"></polyline>
-                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                </svg>
-                <span>Limpar</span>
-            </button>
-        </div>
-    </div>
-
     <!-- Histórico de Perguntas Recentes -->
     <div class="recent-history-section" id="recentHistorySection" style="display: none;">
         <div class="section-title">
@@ -910,7 +899,7 @@
     </div>
 
     <div class="footer-copy">
-        Buscador bíblico Ministério 50+ | Versão 1.3.0 | Assistente Igreja Batista Redenção © 2026 | Contato: <a href="mailto:afesantos@gmail.com">afesantos@gmail.com</a>
+        Buscador bíblico Ministério 50+ | Versão 1.4.0 | Assistente Igreja Batista Redenção © 2026 | Contato: <a href="mailto:afesantos@gmail.com">afesantos@gmail.com</a>
     </div>
 </div>
 
@@ -918,13 +907,29 @@
 
 <script>
     const CHATGPT_BASE_URL = "https://chatgpt.com/g/g-68ab53c1ba608191b04a4fb8d5f1a74d-igreja-batista-redencao";
+    const BASE_FONT_REM = 1.125;
     let recognition = null;
     let isRecording = false;
-    let tamanhoFonte = 1.0;
+    let tamanhoFonte = BASE_FONT_REM;
     let textoNegrito = false;
-    let textoRespostaAtual = "";
-    let synthUtterance = null;
-    let isSpeaking = false;
+    let toastTimeout = null;
+
+    function lerStorage(chave, padrao = null) {
+        try {
+            const val = localStorage.getItem(chave);
+            return val !== null ? val : padrao;
+        } catch (e) {
+            return padrao;
+        }
+    }
+
+    function salvarStorage(chave, valor) {
+        try {
+            localStorage.setItem(chave, valor);
+        } catch (e) {
+            console.warn('localStorage indisponível:', e);
+        }
+    }
 
     // Inicialização ao carregar a página
     document.addEventListener('DOMContentLoaded', () => {
@@ -1010,240 +1015,7 @@
 
         textarea.value = pergunta;
         textarea.focus();
-        mostrarToast('Pergunta carregada! Clique em "Enviar Pergunta" para ver a resposta.');
-    }
-
-    // Envia a pergunta para a IA no backend e renderiza a resposta logo abaixo
-    async function enviarPerguntaDireta() {
-        let pergunta = document.getElementById('queryTextarea').value.trim();
-        const livro = document.getElementById('selectLivroEstudo').value;
-        const cap = document.getElementById('inputCapituloEstudo').value;
-        const btnEnviar = document.getElementById('btnEnviarDireto');
-        const btnTexto = document.getElementById('btnEnviarDiretoTexto');
-        const respContainer = document.getElementById('responseContainer');
-        const respLoading = document.getElementById('responseLoading');
-        const respCard = document.getElementById('responseCard');
-        const respBody = document.getElementById('responseBody');
-
-        if (!pergunta) {
-            if (livro) {
-                const capTexto = cap ? ` capítulo ${cap}` : '';
-                pergunta = `Gostaria de estudar o livro de ${livro}${capTexto}. Poderia me trazer uma explicação bíblica detalhada e prática?`;
-                document.getElementById('queryTextarea').value = pergunta;
-            } else {
-                mostrarToast('Por favor, digite ou fale sua pergunta antes de enviar.');
-                document.getElementById('queryTextarea').focus();
-                return;
-            }
-        }
-
-        // Salva no histórico
-        salvarPerguntaNoHistorico(pergunta);
-
-        // Parar eventual áudio anterior
-        pararAudio();
-
-        // Ativa container e loading
-        respContainer.classList.add('active');
-        respLoading.style.display = 'flex';
-        respCard.style.display = 'none';
-        btnEnviar.disabled = true;
-        btnTexto.textContent = 'Consultando...';
-
-        // Rola a página suavemente até o início da resposta
-        respContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-        try {
-            const response = await fetch('/api/chat', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    prompt: pergunta,
-                    livro: livro,
-                    capitulo: cap
-                })
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.error || 'Não foi possível obter resposta no momento.');
-            }
-
-            textoRespostaAtual = data.answer || '';
-            respBody.innerHTML = formatarTextoResposta(textoRespostaAtual);
-            respLoading.style.display = 'none';
-            respCard.style.display = 'block';
-            mostrarToast('Resposta bíblica gerada com sucesso! ✨');
-        } catch (err) {
-            console.error('Erro ao consultar assistente:', err);
-            respLoading.style.display = 'none';
-            respCard.style.display = 'block';
-
-            respBody.innerHTML = `
-                <div style="background: var(--verse-bg); padding: 18px 20px; border-radius: 8px; border-left: 4px solid #e65100; margin-bottom: 16px;">
-                    <p style="margin: 0 0 10px 0; font-weight: 700; color: #e65100;">Não foi possível completar a consulta automática no momento.</p>
-                    <p style="margin: 0 0 12px 0;">Você pode continuar a conversa e obter sua resposta imediatamente no assistente oficial da <strong>Igreja Batista Redenção</strong> no ChatGPT.</p>
-                    <button class="btn-send-main" onclick="enviarParaChatGPT()" style="padding: 10px 18px; font-size: 0.95rem;">
-                        Abrir no ChatGPT da Igreja Batista Redenção ↗
-                    </button>
-                </div>
-            `;
-            mostrarToast('Aviso: você pode abrir a pergunta no ChatGPT.');
-        } finally {
-            btnEnviar.disabled = false;
-            btnTexto.textContent = 'Enviar Pergunta';
-        }
-    }
-
-    // Formata o texto Markdown/teológico para HTML elegante
-    function formatarTextoResposta(texto) {
-        if (!texto) return '';
-
-        // Escapa tags html inseguras
-        let html = texto
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;");
-
-        // Formatação de títulos ###
-        html = html.replace(/^### (.*$)/gim, '<h4 style="color: var(--primary-color); font-weight: 800; margin: 20px 0 10px 0; font-size: 1.15rem;">$1</h4>');
-        html = html.replace(/^## (.*$)/gim, '<h3 style="color: var(--primary-color); font-weight: 800; margin: 22px 0 12px 0; font-size: 1.25rem;">$1</h3>');
-
-        // Formatação de Negrito **texto**
-        html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-
-        // Formatação de Itálico *texto*
-        html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
-
-        // Citações em bloco >
-        html = html.replace(/^\> (.*$)/gim, '<blockquote>$1</blockquote>');
-
-        // Tópicos em listas - ou *
-        const linhas = html.split('\n');
-        let emLista = false;
-        let resultado = [];
-
-        for (let i = 0; i < linhas.length; i++) {
-            let linha = linhas[i].trim();
-            if (linha.startsWith('- ') || linha.startsWith('* ')) {
-                if (!emLista) {
-                    resultado.push('<ul>');
-                    emLista = true;
-                }
-                resultado.push(`<li>${linha.substring(2)}</li>`);
-            } else {
-                if (emLista) {
-                    resultado.push('</ul>');
-                    emLista = false;
-                }
-                if (linha.length > 0) {
-                    if (linha.startsWith('<h') || linha.startsWith('<block')) {
-                        resultado.push(linha);
-                    } else {
-                        resultado.push(`<p>${linha}</p>`);
-                    }
-                }
-            }
-        }
-        if (emLista) {
-            resultado.push('</ul>');
-        }
-
-        return resultado.join('\n');
-    }
-
-    // Leitura em Voz Alta (SpeechSynthesis)
-    function alternarAudioResposta() {
-        if (!('speechSynthesis' in window)) {
-            mostrarToast('Seu navegador não possui suporte para síntese de voz.');
-            return;
-        }
-
-        if (isSpeaking) {
-            pararAudio();
-            mostrarToast('Áudio pausado.');
-            return;
-        }
-
-        if (!textoRespostaAtual) {
-            mostrarToast('Nenhuma resposta disponível para leitura.');
-            return;
-        }
-
-        // Remove marcadores markdown para leitura limpa
-        const textoLimpo = textoRespostaAtual
-            .replace(/[#*>\-_`]/g, ' ')
-            .replace(/\s+/g, ' ')
-            .trim();
-
-        window.speechSynthesis.cancel();
-        synthUtterance = new SpeechSynthesisUtterance(textoLimpo);
-        synthUtterance.lang = 'pt-BR';
-        synthUtterance.rate = 0.95; // Velocidade confortável para pessoas 50+
-
-        // Tenta encontrar uma voz em Português
-        const vozes = window.speechSynthesis.getVoices();
-        const vozPt = vozes.find(v => v.lang.includes('pt-BR') || v.lang.includes('pt'));
-        if (vozPt) {
-            synthUtterance.voice = vozPt;
-        }
-
-        synthUtterance.onstart = () => {
-            isSpeaking = true;
-            document.getElementById('btnAudioResposta').classList.add('speaking');
-            document.getElementById('labelAudioResposta').textContent = 'Pausar Áudio';
-            mostrarToast('Lendo resposta em voz alta... 🔊');
-        };
-
-        synthUtterance.onend = () => {
-            pararAudio();
-        };
-
-        synthUtterance.onerror = () => {
-            pararAudio();
-        };
-
-        window.speechSynthesis.speak(synthUtterance);
-    }
-
-    function pararAudio() {
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-        }
-        isSpeaking = false;
-        const btn = document.getElementById('btnAudioResposta');
-        if (btn) {
-            btn.classList.remove('speaking');
-            document.getElementById('labelAudioResposta').textContent = 'Ouvir Resposta';
-        }
-    }
-
-    function copiarResposta() {
-        if (!textoRespostaAtual) {
-            mostrarToast('Nenhuma resposta disponível para copiar.');
-            return;
-        }
-
-        navigator.clipboard.writeText(textoRespostaAtual).then(() => {
-            mostrarToast('Resposta copiada para a área de transferência! 📋');
-        }).catch(() => {
-            mostrarToast('Não foi possível copiar automaticamente.');
-        });
-    }
-
-    function limparPergunta() {
-        document.getElementById('queryTextarea').value = '';
-        pararAudio();
-        textoRespostaAtual = '';
-        const respContainer = document.getElementById('responseContainer');
-        respContainer.classList.remove('active');
-        document.getElementById('responseCard').style.display = 'none';
-        document.getElementById('responseLoading').style.display = 'none';
-        document.getElementById('queryTextarea').focus();
-        mostrarToast('Campos limpos!');
+        mostrarToast('Pergunta carregada! Clique em "Enviar Pergunta para o ChatGPT".');
     }
 
     function enviarParaChatGPT() {
@@ -1269,31 +1041,18 @@
         const encodedPrompt = encodeURIComponent(pergunta);
         const targetUrl = `${CHATGPT_BASE_URL}?q=${encodedPrompt}`;
 
-        // Abre em nova aba para facilitar a alternância
-        window.open(targetUrl, '_blank');
-    }
-
-    function copiarPergunta() {
-        const texto = document.getElementById('queryTextarea').value.trim();
-        if (!texto) {
-            mostrarToast('Digite ou selecione uma pergunta primeiro para copiar.');
-            return;
-        }
-
-        navigator.clipboard.writeText(texto).then(() => {
-            mostrarToast('Pergunta copiada para a área de transferência! 📋');
-        }).catch(() => {
-            mostrarToast('Não foi possível copiar automaticamente.');
-        });
+        // Abre em nova aba com segurança para facilitar a alternância
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
     }
 
     function salvarPerguntaNoHistorico(pergunta) {
         try {
-            let historico = JSON.parse(localStorage.getItem('biblia_historico_perguntas') || '[]');
+            let historico = JSON.parse(lerStorage('biblia_historico_perguntas', '[]'));
+            if (!Array.isArray(historico)) historico = [];
             historico = historico.filter(p => p !== pergunta);
             historico.unshift(pergunta);
             if (historico.length > 5) historico = historico.slice(0, 5);
-            localStorage.setItem('biblia_historico_perguntas', JSON.stringify(historico));
+            salvarStorage('biblia_historico_perguntas', JSON.stringify(historico));
             carregarHistoricoRecente();
         } catch (e) {
             console.error('Erro ao salvar histórico', e);
@@ -1302,24 +1061,37 @@
 
     function carregarHistoricoRecente() {
         try {
-            const historico = JSON.parse(localStorage.getItem('biblia_historico_perguntas') || '[]');
+            const historico = JSON.parse(lerStorage('biblia_historico_perguntas', '[]'));
             const container = document.getElementById('recentHistorySection');
             const list = document.getElementById('historyList');
 
-            if (!historico || historico.length === 0) {
+            if (!Array.isArray(historico) || historico.length === 0) {
                 container.style.display = 'none';
                 return;
             }
 
             list.innerHTML = '';
             historico.forEach(item => {
+                if (typeof item !== 'string') return;
                 const div = document.createElement('div');
                 div.className = 'history-item';
-                div.innerHTML = `
-                    <div class="history-item-text">"${item}"</div>
-                    <button class="btn-copy-prompt" style="padding: 4px 10px; font-size: 0.8rem; height: auto;" onclick="event.stopPropagation(); usarPerguntaHistorico('${encodeURIComponent(item)}')">Usar</button>
-                `;
-                div.onclick = () => usarPerguntaHistorico(encodeURIComponent(item));
+
+                const textDiv = document.createElement('div');
+                textDiv.className = 'history-item-text';
+                textDiv.textContent = `"${item}"`;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn-use-history';
+                btn.textContent = 'Usar';
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    usarPerguntaHistorico(item);
+                });
+
+                div.addEventListener('click', () => usarPerguntaHistorico(item));
+                div.appendChild(textDiv);
+                div.appendChild(btn);
                 list.appendChild(div);
             });
 
@@ -1329,8 +1101,7 @@
         }
     }
 
-    function usarPerguntaHistorico(itemEncoded) {
-        const item = decodeURIComponent(itemEncoded);
+    function usarPerguntaHistorico(item) {
         document.getElementById('queryTextarea').value = item;
         document.getElementById('queryTextarea').focus();
         mostrarToast('Pergunta carregada do histórico!');
@@ -1390,18 +1161,21 @@
         }
     }
 
-    // Ajustes de Visual (Sincronizado com o App Principal)
+    // Ajustes de Visual (Sincronizado com o App Principal: 1.125rem = 100%)
     function carregarPreferenciasVisual() {
-        const temaSalvo = localStorage.getItem('biblia_tema') || 'light';
+        const temaSalvo = lerStorage('biblia_tema', 'light');
         definirTema(temaSalvo);
 
-        const fonteSalva = localStorage.getItem('biblia_fonte');
+        const fonteSalva = lerStorage('biblia_fonte');
         if (fonteSalva) {
-            tamanhoFonte = parseFloat(fonteSalva);
-            aplicarFonte();
+            const parsed = parseFloat(fonteSalva);
+            if (!isNaN(parsed)) {
+                tamanhoFonte = Math.min(Math.max(parsed, 0.8), 2.0);
+                aplicarFonte();
+            }
         }
 
-        const negritoSalvo = localStorage.getItem('biblia_negrito') === 'true';
+        const negritoSalvo = lerStorage('biblia_negrito') === 'true';
         aplicarNegrito(negritoSalvo);
     }
 
@@ -1418,34 +1192,29 @@
         } else {
             document.getElementById('theme-light').classList.add('active');
         }
-        localStorage.setItem('biblia_tema', tema);
+        salvarStorage('biblia_tema', tema);
     }
 
     function mudarFonte(delta) {
-        tamanhoFonte += delta;
-        if (tamanhoFonte < 0.8) tamanhoFonte = 0.8;
-        if (tamanhoFonte > 1.6) tamanhoFonte = 1.6;
+        tamanhoFonte = Math.min(Math.max(tamanhoFonte + delta, 0.8), 2.0);
         aplicarFonte();
-        localStorage.setItem('biblia_fonte', tamanhoFonte);
+        salvarStorage('biblia_fonte', tamanhoFonte);
     }
 
     function aplicarFonte() {
+        const escala = tamanhoFonte / BASE_FONT_REM;
         const textarea = document.getElementById('queryTextarea');
         if (textarea) {
-            textarea.style.fontSize = `${1.05 * tamanhoFonte}rem`;
+            textarea.style.fontSize = `${0.95 * escala}rem`;
         }
-        const respBody = document.getElementById('responseBody');
-        if (respBody) {
-            respBody.style.fontSize = `${1.1 * tamanhoFonte}rem`;
-        }
-        const percent = Math.round(tamanhoFonte * 100);
+        const percent = Math.round(escala * 100);
         document.getElementById('fontIndicator').textContent = `${percent}%`;
     }
 
     function alternarNegrito() {
         textoNegrito = !textoNegrito;
         aplicarNegrito(textoNegrito);
-        localStorage.setItem('biblia_negrito', textoNegrito ? 'true' : 'false');
+        salvarStorage('biblia_negrito', textoNegrito ? 'true' : 'false');
         mostrarToast(textoNegrito ? "Texto em negrito ativado" : "Texto normal ativado");
     }
 
@@ -1465,7 +1234,8 @@
         const toast = document.getElementById('toast');
         toast.textContent = mensagem;
         toast.classList.add('show');
-        setTimeout(() => {
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
             toast.classList.remove('show');
         }, 3200);
     }

@@ -4,14 +4,31 @@ const path = require('path');
 const app = express();
 const PORT = 3000;
 
-app.use(express.json());
-app.use(express.static(path.join(__dirname)));
+app.use(express.json({ limit: '100kb' }));
+
+// Bloqueia acesso HTTP direto a arquivos internos/configuração e dotfiles
+const PUBLIC_FILES = new Set(['/index.html', '/chat.html', '/logo50mais.png', '/favicon.ico']);
+app.use((req, res, next) => {
+  if (req.path.startsWith('/api/') || req.path === '/' || ['/chat', '/estudo', '/estudo.html', '/pesquisa'].includes(req.path)) {
+    return next();
+  }
+  const normalized = path.posix.normalize(req.path);
+  if (normalized.includes('..') || path.posix.basename(normalized).startsWith('.') || !PUBLIC_FILES.has(normalized)) {
+    return res.status(404).send('Não encontrado');
+  }
+  return next();
+});
+
+app.use(express.static(path.join(__dirname), { dotfiles: 'ignore', index: 'index.html' }));
 
 app.post('/api/chat', async (req, res) => {
   try {
     const { prompt, livro, capitulo } = req.body || {};
     if (!prompt || typeof prompt !== 'string' || !prompt.trim()) {
       return res.status(400).json({ error: 'Por favor, informe uma pergunta ou tema de pesquisa bíblica.' });
+    }
+    if (prompt.length > 4000) {
+      return res.status(400).json({ error: 'A pergunta excedeu o limite máximo permitido (4.000 caracteres).' });
     }
 
     const apiKey = process.env.GEMINI_API_KEY;
